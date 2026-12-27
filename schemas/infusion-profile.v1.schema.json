@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json",
+  "title": "Nobodyworld Infusion Profile v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "name",
+    "app",
+    "recordType",
+    "description",
+    "trustTier",
+    "identityFields",
+    "aliasFields",
+    "displayField",
+    "requiredFields",
+    "allowedFields",
+    "forbiddenFields",
+    "protectedFields",
+    "volatileFields",
+    "evidenceRequiredFields",
+    "unorderedArrayFields",
+    "minUsefulnessScore",
+    "promptInstructions",
+    "exampleRecord",
+    "fieldDescriptions",
+    "recordSchemaId"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,79}$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "app": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "recordType": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "trustTier": {
+      "enum": [
+        "creative",
+        "reference",
+        "authoritative"
+      ]
+    },
+    "identityFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "aliasFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "displayField": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requiredFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "allowedFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "forbiddenFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "protectedFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "volatileFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "evidenceRequiredFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "unorderedArrayFields": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "minUsefulnessScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "promptInstructions": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "exampleRecord": {
+      "type": "object"
+    },
+    "fieldDescriptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "recordSchemaId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetApp",
+        "identityMapping",
+        "targetIdAssignment",
+        "contractVersion"
+      ],
+      "properties": {
+        "targetApp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "identityMapping": {
+          "const": "adapter-owned"
+        },
+        "targetIdAssignment": {
+          "const": "target-owned"
+        },
+        "contractVersion": {
+          "const": "1.0"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

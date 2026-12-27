@@ -1,0 +1,82 @@
+{
+  "id": "ontology-term",
+  "version": "1.0",
+  "name": "Ontology / Domain Vocabulary",
+  "app": "Haive Lexicon / domain-vocabulary infusion engine",
+  "recordType": "ontology-term",
+  "description": "Namespaced terms, aliases, definitions, categories, and typed semantic relationships.",
+  "trustTier": "reference",
+  "identityFields": [
+    "namespace",
+    "term"
+  ],
+  "aliasFields": [
+    "aliases"
+  ],
+  "displayField": "term",
+  "requiredFields": [
+    "namespace",
+    "term",
+    "definition"
+  ],
+  "allowedFields": [
+    "namespace",
+    "term",
+    "aliases",
+    "definition",
+    "categories",
+    "relationships",
+    "language",
+    "notes"
+  ],
+  "forbiddenFields": [
+    "embedding",
+    "vector",
+    "credentials",
+    "userId"
+  ],
+  "protectedFields": [
+    "namespace",
+    "term"
+  ],
+  "volatileFields": [],
+  "evidenceRequiredFields": [],
+  "unorderedArrayFields": [
+    "aliases",
+    "categories",
+    "relationships"
+  ],
+  "minUsefulnessScore": 52,
+  "promptInstructions": [
+    "Use one clear concept per term and keep aliases semantically equivalent.",
+    "Relationships must use source term, relation type, and target term.",
+    "Do not add an edge solely because two terms occur in the same domain."
+  ],
+  "exampleRecord": {
+    "namespace": "finance.corporate",
+    "term": "working capital",
+    "aliases": [
+      "net working capital"
+    ],
+    "definition": "Current operating assets less current operating liabilities.",
+    "categories": [
+      "liquidity",
+      "operations"
+    ],
+    "relationships": [
+      {
+        "type": "related_to",
+        "targetNamespace": "finance.corporate",
+        "targetTerm": "cash conversion cycle"
+      }
+    ],
+    "language": "en"
+  },
+  "fieldDescriptions": {
+    "namespace": "Domain namespace preventing unrelated vocabularies from colliding.",
+    "term": "Canonical display term and natural key inside the namespace.",
+    "aliases": "Equivalent names, abbreviations, or spelling variants.",
+    "relationships": "Typed edges to other terms; each edge is independently deduplicated."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-ontology-term.v1.schema.json"
+}

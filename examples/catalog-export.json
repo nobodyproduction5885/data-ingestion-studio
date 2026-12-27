@@ -1,0 +1,29 @@
+{
+  "kind": "nw.infusion-catalog-export",
+  "schemaVersion": "1.0",
+  "exportedAt": "2026-08-15T18:00:00Z",
+  "records": [
+    {
+      "id": "example-working-capital",
+      "profileId": "ontology-term",
+      "profileVersion": "1.0",
+      "recordType": "ontology-term",
+      "identityKey": "ontology-term::finance.corporate::working-capital",
+      "displayName": "working capital",
+      "data": {
+        "namespace": "finance.corporate",
+        "term": "working capital",
+        "aliases": ["net working capital"],
+        "definition": "Current operating assets less current operating liabilities.",
+        "categories": ["liquidity", "operations"],
+        "relationships": [],
+        "language": "en"
+      },
+      "evidence": [],
+      "fingerprint": "example-fingerprint",
+      "verification": "reviewed",
+      "createdAt": "2026-08-15T18:00:00Z",
+      "updatedAt": "2026-08-15T18:00:00Z"
+    }
+  ]
+}

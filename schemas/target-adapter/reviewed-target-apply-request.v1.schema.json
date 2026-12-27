@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/reviewed-target-apply-request.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "adapterId",
+    "adapterVersion",
+    "targetApp",
+    "profileId",
+    "profileVersion",
+    "requestId",
+    "previewDigest",
+    "expectedTargetRevision",
+    "source",
+    "items"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0"
+    },
+    "adapterId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "adapterVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "targetApp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "requestId": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "previewDigest": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+    },
+    "expectedTargetRevision": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "source": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/source"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidateId",
+          "studioIdentityKey",
+          "candidateFingerprint",
+          "reviewedData",
+          "reviewedEvidence",
+          "operation"
+        ],
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "studioIdentityKey": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/identity"
+          },
+          "candidateFingerprint": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+          },
+          "reviewedData": {
+            "type": "object",
+            "maxProperties": 128
+          },
+          "reviewedEvidence": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/evidence"
+          },
+          "operation": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/operation"
+          },
+          "targetRecordId": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "expectedTargetVersionToken": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "verificationAction": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verificationAction"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "enrich_missing_fields"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+          "then": {
+            "properties": {
+              "targetRecordId": { "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token" },
+              "expectedTargetVersionToken": { "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token" }
+            },
+            "required": [
+                "targetRecordId",
+                "expectedTargetVersionToken"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "add"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "not": {
+                "anyOf": [
+                {
+                  "properties": { "targetRecordId": {} },
+                  "required": [
+                    "targetRecordId"
+                    ]
+                  },
+                {
+                  "properties": { "expectedTargetVersionToken": {} },
+                  "required": [
+                    "expectedTargetVersionToken"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/workspace-backup.v2.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schemaVersion",
+    "exportedAt",
+    "meta",
+    "catalog",
+    "batches",
+    "previews",
+    "receipts",
+    "reviewSessions",
+    "manifest"
+  ],
+  "properties": {
+    "kind": {
+      "const": "nw.infusion-workspace-backup"
+    },
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "meta": {
+      "$ref": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json#/properties/meta"
+    },
+    "catalog": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json#/$defs/catalogRecord"
+      }
+    },
+    "batches": {
+      "type": "array",
+      "maxItems": 25000,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json#/$defs/batch"
+      }
+    },
+    "previews": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json"
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json"
+      }
+    },
+    "reviewSessions": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/review-session.v1.schema.json"
+      }
+    },
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "application",
+        "applicationVersion",
+        "sourceRevision",
+        "profiles",
+        "members",
+        "undefinedPaths",
+        "workspaceDigest"
+      ],
+      "properties": {
+        "application": {
+          "const": "data-ingestion-studio"
+        },
+        "applicationVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sourceRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "profiles": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "version"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "members": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "meta",
+            "catalog",
+            "batches",
+            "previews",
+            "receipts",
+            "reviewSessions"
+          ],
+          "properties": {
+            "meta": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "catalog": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "batches": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "previews": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "receipts": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "reviewSessions": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "count",
+                "bytes",
+                "sha256"
+              ],
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        "workspaceDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "undefinedPaths": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "string",
+            "maxLength": 1024,
+            "pattern": "^/(?:meta|catalog|batches|previews|receipts|reviewSessions)(?:/.*)?$"
+          }
+        }
+      }
+    }
+  }
+}

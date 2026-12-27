@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/target-adapter-failure.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "code",
+    "message"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0"
+    },
+    "code": {
+      "enum": [
+        "request_invalid",
+        "limits_exceeded",
+        "adapter_mismatch",
+        "profile_unsupported",
+        "operation_unsupported",
+        "manifest_cursor_invalid",
+        "target_revision_stale",
+        "target_record_missing",
+        "target_version_stale",
+        "target_identity_exists",
+        "candidate_identity_mismatch",
+        "candidate_fingerprint_mismatch",
+        "target_validation_failed",
+        "verification_action_unsupported",
+        "verification_policy_rejected",
+        "replay_mismatch",
+        "apply_atomicity_failed",
+        "receipt_invalid",
+        "receipt_not_found"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    }
+  }
+}

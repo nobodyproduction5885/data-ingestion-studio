@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "adapterId",
+    "adapterVersion",
+    "targetApp",
+    "supportedProfiles",
+    "supportedOperations",
+    "maxManifestPageSize",
+    "maxApplyItems",
+    "maxRequestBytes",
+    "undoSupported",
+    "verificationPromotionSupported"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0"
+    },
+    "adapterId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "adapterVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "targetApp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "supportedProfiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profileId",
+          "profileVersion"
+        ],
+        "properties": {
+          "profileId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "profileVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      },
+      "uniqueItems": true
+    },
+    "supportedOperations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "enum": [
+          "add",
+          "enrich_missing_fields"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "maxManifestPageSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxApplyItems": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxRequestBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "undoSupported": {
+      "const": false
+    },
+    "verificationPromotionSupported": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "identity": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "verification": {
+      "enum": [
+        "unverified",
+        "reviewed",
+        "source-backed",
+        "official"
+      ]
+    },
+    "operation": {
+      "enum": [
+        "add",
+        "enrich_missing_fields"
+      ]
+    },
+    "verificationAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "none"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "requestedLevel",
+            "reason"
+          ],
+          "properties": {
+            "kind": {
+              "const": "request_promotion"
+            },
+            "requestedLevel": {
+              "enum": [
+                "reviewed",
+                "source-backed",
+                "official"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        }
+      ]
+    },
+    "targetIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "value"
+      ],
+      "properties": {
+        "scheme": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": {
+        "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/$defs/evidence"
+      }
+    },
+    "source": {
+      "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/properties/source"
+    }
+  }
+}

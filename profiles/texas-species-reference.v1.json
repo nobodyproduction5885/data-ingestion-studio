@@ -1,0 +1,100 @@
+{
+  "id": "texas-species-reference",
+  "version": "1.0",
+  "name": "Texas Species Reference",
+  "app": "app-identification-fish / future animal catalog",
+  "recordType": "species",
+  "description": "Source-aware species identities, aliases, taxonomy, Texas habitat tags, and reference notes.",
+  "trustTier": "reference",
+  "identityFields": [
+    "scientificName"
+  ],
+  "aliasFields": [
+    "commonName",
+    "alternateNames"
+  ],
+  "displayField": "commonName",
+  "requiredFields": [
+    "scientificName",
+    "commonName"
+  ],
+  "allowedFields": [
+    "scientificName",
+    "commonName",
+    "alternateNames",
+    "taxonomicKingdom",
+    "taxonomicPhylum",
+    "taxonomicClass",
+    "taxonomicOrder",
+    "taxonomicFamily",
+    "habitatTags",
+    "texasRegions",
+    "description",
+    "conservationStatus",
+    "legalStatus",
+    "externalIds"
+  ],
+  "forbiddenFields": [
+    "owner",
+    "observer",
+    "exactCoordinates",
+    "contact",
+    "permitNumber"
+  ],
+  "protectedFields": [
+    "scientificName",
+    "externalIds"
+  ],
+  "volatileFields": [
+    "conservationStatus",
+    "legalStatus"
+  ],
+  "evidenceRequiredFields": [
+    "conservationStatus",
+    "legalStatus"
+  ],
+  "unorderedArrayFields": [
+    "alternateNames",
+    "habitatTags",
+    "texasRegions"
+  ],
+  "minUsefulnessScore": 55,
+  "promptInstructions": [
+    "Do not invent current legal rules, population estimates, or precise occurrence coordinates.",
+    "Use null or omit a field when evidence is unavailable.",
+    "Provide source evidence for conservation or legal status fields.",
+    "Prefer an accepted scientific binomial as the stable identity."
+  ],
+  "exampleRecord": {
+    "scientificName": "Lynx rufus",
+    "commonName": "Bobcat",
+    "alternateNames": [
+      "Red lynx"
+    ],
+    "taxonomicClass": "Mammalia",
+    "taxonomicOrder": "Carnivora",
+    "taxonomicFamily": "Felidae",
+    "habitatTags": [
+      "woodland",
+      "scrubland"
+    ],
+    "texasRegions": [
+      "Piney Woods",
+      "Edwards Plateau"
+    ],
+    "description": "A medium-sized native felid occurring across multiple Texas ecoregions.",
+    "externalIds": {
+      "itis": "180581"
+    }
+  },
+  "fieldDescriptions": {
+    "scientificName": "Canonical scientific binomial or trinomial used as the primary natural key.",
+    "commonName": "Preferred English common name.",
+    "alternateNames": "Other common names; do not repeat the preferred common name.",
+    "habitatTags": "Searchable habitat categories, not unsupported occurrence claims.",
+    "texasRegions": "Broad Texas ecoregions supported by a source.",
+    "conservationStatus": "Potentially volatile status that requires source evidence and date context.",
+    "externalIds": "Stable identifiers from recognized taxonomic sources."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-texas-species-reference.v1.schema.json"
+}

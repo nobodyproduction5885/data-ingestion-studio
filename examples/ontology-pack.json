@@ -1,0 +1,38 @@
+{
+  "kind": "nw.infusion-pack",
+  "schemaVersion": "1.0",
+  "target": {
+    "app": "Haive Lexicon / domain-vocabulary infusion engine",
+    "profile": "ontology-term",
+    "profileVersion": "1.0"
+  },
+  "source": {
+    "kind": "llm",
+    "generator": "Example model",
+    "generatedAt": "2026-08-15T18:00:00Z",
+    "verification": "unverified"
+  },
+  "records": [
+    {
+      "recordType": "ontology-term",
+      "operation": "add",
+      "data": {
+        "namespace": "llm.context",
+        "term": "context extractor",
+        "aliases": ["semantic trigger"],
+        "definition": "A selected term or structure intended to activate a relevant region of model knowledge during inference.",
+        "categories": ["prompting", "retrieval"],
+        "relationships": [
+          {
+            "type": "related_to",
+            "targetNamespace": "llm.context",
+            "targetTerm": "domain vocabulary"
+          }
+        ],
+        "language": "en",
+        "notes": "An experimental prompt-design concept, not a guaranteed model-memory mechanism."
+      },
+      "evidence": []
+    }
+  ]
+}

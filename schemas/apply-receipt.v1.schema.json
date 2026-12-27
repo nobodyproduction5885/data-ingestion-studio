@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "previewDigest",
+    "previewId",
+    "profileId",
+    "profileVersion",
+    "workspaceRevisionBefore",
+    "workspaceRevisionAfter",
+    "selectedCandidateIds",
+    "selectedIdentityKeys",
+    "batchId",
+    "appliedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previewDigest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "previewId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspaceRevisionBefore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "workspaceRevisionAfter": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "selectedCandidateIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "selectedIdentityKeys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 10000,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "batchId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appliedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/target-apply-receipt.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "adapterId",
+    "adapterVersion",
+    "targetApp",
+    "profileId",
+    "profileVersion",
+    "receiptId",
+    "requestId",
+    "requestFingerprint",
+    "previewDigest",
+    "targetRevisionBefore",
+    "targetRevisionAfter",
+    "appliedAt",
+    "items"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0"
+    },
+    "adapterId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "adapterVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "targetApp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "receiptId": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "requestId": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "requestFingerprint": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+    },
+    "previewDigest": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+    },
+    "targetRevisionBefore": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "targetRevisionAfter": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "appliedAt": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidateId",
+          "studioIdentityKey",
+          "candidateFingerprint",
+          "targetRecordId",
+          "targetVersionTokenBefore",
+          "targetVersionToken",
+          "targetFingerprint",
+          "operation",
+          "verificationBefore",
+          "verificationAfter",
+          "verificationAction"
+        ],
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "studioIdentityKey": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/identity"
+          },
+          "candidateFingerprint": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+          },
+          "targetRecordId": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "targetVersionTokenBefore": {
+            "anyOf": [
+              {
+                "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetVersionToken": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "targetFingerprint": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+          },
+          "operation": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/operation"
+          },
+          "verificationBefore": {
+            "anyOf": [
+              {
+                "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verification"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "verificationAfter": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verification"
+          },
+          "verificationAction": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verificationAction"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "add"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "targetVersionTokenBefore": {
+                  "type": "null"
+                },
+                "verificationBefore": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "enrich_missing_fields"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "targetVersionTokenBefore": {
+                  "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+                },
+                "verificationBefore": {
+                  "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verification"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

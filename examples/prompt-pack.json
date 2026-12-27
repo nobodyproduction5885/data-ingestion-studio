@@ -1,0 +1,37 @@
+{
+  "kind": "nw.infusion-pack",
+  "schemaVersion": "1.0",
+  "target": {
+    "app": "app-prompt-vault",
+    "profile": "prompt-vault-prompt",
+    "profileVersion": "1.0"
+  },
+  "source": {
+    "kind": "manual",
+    "generatedAt": "2026-08-15T18:00:00Z",
+    "verification": "reviewed"
+  },
+  "records": [
+    {
+      "recordType": "prompt",
+      "operation": "add",
+      "data": {
+        "namespace": "data-infusion",
+        "slug": "generate-ontology-pack",
+        "title": "Generate an Ontology Infusion Pack",
+        "body": "Generate namespaced ontology terms and typed relationships that conform to the supplied profile. Keep aliases equivalent, omit unsupported relationships, and return only the canonical JSON envelope.",
+        "category": "Data Infusion",
+        "tags": ["ontology", "graph", "schema"],
+        "variables": [
+          {
+            "name": "namespace",
+            "required": true,
+            "description": "Target domain namespace"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/preview-result.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "profileId",
+    "profileVersion",
+    "workspaceRevision",
+    "createdAt",
+    "pack",
+    "decisions",
+    "summary",
+    "digest"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspaceRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pack": {
+      "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidateId",
+          "recordIndex",
+          "operation",
+          "status",
+          "identityKey",
+          "displayName",
+          "normalizedData",
+          "evidence",
+          "fingerprint",
+          "diffs",
+          "issues",
+          "usefulness",
+          "selected"
+        ],
+        "properties": {
+          "candidateId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recordIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "operation": {
+            "enum": [
+              "auto",
+              "add",
+              "enrich_missing_fields",
+              "relate",
+              "alias",
+              "classify"
+            ]
+          },
+          "status": {
+            "enum": [
+              "new",
+              "enrich_existing",
+              "exact_duplicate",
+              "probable_duplicate",
+              "conflict",
+              "invalid",
+              "low_value",
+              "unsupported"
+            ]
+          },
+          "identityKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "normalizedData": {
+            "type": "object"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/$defs/evidence"
+            },
+            "maxItems": 100
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "existingRecordId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "existingFingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "probableDuplicateId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "similarity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "diffs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "kind"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "add",
+                    "same",
+                    "conflict",
+                    "candidate_omits"
+                  ]
+                },
+                "existing": {},
+                "candidate": {}
+              }
+            },
+            "maxItems": 10000
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "severity",
+                "message"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "enum": [
+                    "error",
+                    "warning",
+                    "info"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              }
+            },
+            "maxItems": 250000
+          },
+          "usefulness": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "completeness",
+              "novelty",
+              "specificity",
+              "provenance",
+              "structure",
+              "total"
+            ],
+            "properties": {
+              "completeness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "novelty": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "specificity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "provenance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "structure": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "total": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "selected": {
+            "type": "boolean"
+          }
+        }
+      },
+      "maxItems": 10000
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "new",
+        "enrichExisting",
+        "exactDuplicates",
+        "probableDuplicates",
+        "conflicts",
+        "invalid",
+        "lowValue",
+        "unsupported",
+        "selected"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "new": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "enrichExisting": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "exactDuplicates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "probableDuplicates": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "conflicts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "invalid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "lowValue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unsupported": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "selected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

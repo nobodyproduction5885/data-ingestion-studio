@@ -1,0 +1,32 @@
+[
+  {
+    "id": "texas-species-reference",
+    "version": "1.0",
+    "sha256": "36efc69e4bcc745da3ad5a7f879b2b2f0d8a5abcb04640ed7c06f846594f8296"
+  },
+  {
+    "id": "prompt-vault-prompt",
+    "version": "1.0",
+    "sha256": "60b918c792e4c676f748b9b6bd4abc4035bd0414898d9ffc9dc93b3af788a392"
+  },
+  {
+    "id": "true-false-assessment-question",
+    "version": "1.0",
+    "sha256": "ef0012a962578bfa7808152b001c4d7665195dffad0a6caaada33204da8cb7df"
+  },
+  {
+    "id": "planner-template",
+    "version": "1.0",
+    "sha256": "8a722595177f515d6706ef9c8c692ad03eb607788152bc4a732a4aca5c57f5ca"
+  },
+  {
+    "id": "ontology-term",
+    "version": "1.0",
+    "sha256": "ffea61d6ad03823682007f5733aa2f533da87ac79bc3d03bac3e9551887b46c6"
+  },
+  {
+    "id": "knowledge-article",
+    "version": "1.0",
+    "sha256": "83682bcd67a948fc33768939f2e939fc4e55a829b44d292a7fa57a5b8ecb3033"
+  }
+]

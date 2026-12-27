@@ -1,0 +1,104 @@
+{
+  "id": "planner-template",
+  "version": "1.0",
+  "name": "Planner Project Template",
+  "app": "app-planner-aido / App-Planner-Buckets",
+  "recordType": "planner-template",
+  "description": "Reusable bucket, task, label, and dependency definitions without personal task history.",
+  "trustTier": "creative",
+  "identityFields": [
+    "namespace",
+    "templateId"
+  ],
+  "aliasFields": [
+    "title"
+  ],
+  "displayField": "title",
+  "requiredFields": [
+    "namespace",
+    "templateId",
+    "title",
+    "buckets",
+    "tasks"
+  ],
+  "allowedFields": [
+    "namespace",
+    "templateId",
+    "version",
+    "title",
+    "description",
+    "buckets",
+    "tasks",
+    "labels",
+    "defaultViews",
+    "limitations"
+  ],
+  "forbiddenFields": [
+    "completedAt",
+    "activityHistory",
+    "assigneeEmail",
+    "ownerEmail",
+    "credentials"
+  ],
+  "protectedFields": [
+    "namespace",
+    "templateId"
+  ],
+  "volatileFields": [],
+  "evidenceRequiredFields": [],
+  "unorderedArrayFields": [
+    "labels"
+  ],
+  "minUsefulnessScore": 48,
+  "promptInstructions": [
+    "Use stable IDs for buckets and tasks so dependencies can be resolved deterministically.",
+    "Do not include personal completion history, email addresses, or credentials.",
+    "Keep tasks actionable and avoid duplicating the same outcome under multiple buckets."
+  ],
+  "exampleRecord": {
+    "namespace": "software-delivery",
+    "templateId": "release-readiness",
+    "version": "1.0.0",
+    "title": "Release Readiness",
+    "description": "A reusable local checklist for validating a candidate before publication.",
+    "buckets": [
+      {
+        "id": "quality",
+        "title": "Quality"
+      },
+      {
+        "id": "security",
+        "title": "Security"
+      },
+      {
+        "id": "acceptance",
+        "title": "Acceptance"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "run-tests",
+        "bucketId": "quality",
+        "title": "Run the complete test suite",
+        "dependsOn": []
+      },
+      {
+        "id": "scan-secrets",
+        "bucketId": "security",
+        "title": "Run a full-history secrets scan",
+        "dependsOn": []
+      }
+    ],
+    "labels": [
+      "release",
+      "validation"
+    ]
+  },
+  "fieldDescriptions": {
+    "templateId": "Stable template identifier inside a namespace.",
+    "buckets": "Reusable bucket definitions with stable IDs.",
+    "tasks": "Task definitions with stable IDs and optional dependency IDs.",
+    "limitations": "Important boundaries or assumptions for the template."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-planner-template.v1.schema.json"
+}

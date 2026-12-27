@@ -1,0 +1,79 @@
+{
+  "id": "knowledge-article",
+  "version": "1.0",
+  "name": "Knowledge Base Article",
+  "app": "app-knowledge-base",
+  "recordType": "knowledge-article",
+  "description": "Portable reference articles, glossaries, FAQs, and source summaries for local knowledge collections.",
+  "trustTier": "reference",
+  "identityFields": [
+    "namespace",
+    "slug"
+  ],
+  "aliasFields": [
+    "title"
+  ],
+  "displayField": "title",
+  "requiredFields": [
+    "namespace",
+    "slug",
+    "title",
+    "content"
+  ],
+  "allowedFields": [
+    "namespace",
+    "slug",
+    "title",
+    "summary",
+    "content",
+    "tags",
+    "section",
+    "language",
+    "sourceDigest",
+    "limitations"
+  ],
+  "forbiddenFields": [
+    "absolutePath",
+    "password",
+    "apiKey",
+    "privateNotes",
+    "userProfile"
+  ],
+  "protectedFields": [
+    "namespace",
+    "slug",
+    "sourceDigest"
+  ],
+  "volatileFields": [],
+  "evidenceRequiredFields": [],
+  "unorderedArrayFields": [
+    "tags"
+  ],
+  "minUsefulnessScore": 50,
+  "promptInstructions": [
+    "Write source-grounded reference content rather than unsupported confident prose.",
+    "Keep private user notes, credentials, and local filesystem paths out of the pack.",
+    "Include limitations when a summary compresses or interprets a source."
+  ],
+  "exampleRecord": {
+    "namespace": "data-infusion",
+    "slug": "identity-resolution",
+    "title": "Identity Resolution for Imported Records",
+    "summary": "A practical hierarchy for determining whether candidate records represent existing entities.",
+    "content": "Prefer authoritative external identifiers, then domain natural keys, validated aliases, exact fingerprints, and finally human-reviewed fuzzy matching.",
+    "tags": [
+      "deduplication",
+      "imports"
+    ],
+    "section": "Architecture",
+    "language": "en",
+    "limitations": "Fuzzy similarity proposes review candidates; it does not prove entity identity."
+  },
+  "fieldDescriptions": {
+    "namespace": "Collection or project namespace.",
+    "slug": "Stable article identity within the namespace.",
+    "content": "Markdown or plain-text article body.",
+    "sourceDigest": "Optional digest tying the article to a source snapshot."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-knowledge-article.v1.schema.json"
+}

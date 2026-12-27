@@ -1,0 +1,362 @@
+{
+  "kind": "historical-studio-indexeddb",
+  "sourceCommit": "0000000000000000000000000000000000000000",
+  "bundleSha256": "ea6e5def0157c91f94e0f77d5a38097005f9cc3388e24ba3212eff86668e45c4",
+  "database": {
+    "name": "nw-llm-data-infusion-studio",
+    "version": 2,
+    "stores": [
+      {
+        "name": "batches",
+        "keyPath": "id",
+        "autoIncrement": false,
+        "indexes": [
+          {
+            "name": "by-applied-at",
+            "keyPath": "appliedAt",
+            "unique": false,
+            "multiEntry": false
+          }
+        ],
+        "keys": [
+          "batch_62964ea5-ee38-49d5-a254-e0374ca42f82"
+        ],
+        "values": [
+          {
+            "id": "batch_62964ea5-ee38-49d5-a254-e0374ca42f82",
+            "previewDigest": "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b",
+            "profileId": "prompt-vault-prompt",
+            "profileVersion": "1.0",
+            "source": {
+              "kind": "manual",
+              "sourceName": "Historical v2 synthetic fixture",
+              "verification": "official"
+            },
+            "createdAt": "2026-09-29T21:04:29.826Z",
+            "appliedAt": "2026-09-29T21:04:29.916Z",
+            "workspaceRevisionBefore": 2,
+            "workspaceRevisionAfter": 3,
+            "operations": [
+              {
+                "kind": "add",
+                "recordId": "record_12585627-bf46-48a4-8689-a052ef7a1329"
+              }
+            ],
+            "addedCount": 1,
+            "enrichedCount": 0,
+            "skippedCount": 0
+          }
+        ]
+      },
+      {
+        "name": "catalog",
+        "keyPath": "id",
+        "autoIncrement": false,
+        "indexes": [
+          {
+            "name": "by-batch",
+            "keyPath": "batchId",
+            "unique": false,
+            "multiEntry": false
+          },
+          {
+            "name": "by-identity",
+            "keyPath": "identityKey",
+            "unique": false,
+            "multiEntry": false
+          },
+          {
+            "name": "by-profile",
+            "keyPath": "profileId",
+            "unique": false,
+            "multiEntry": false
+          }
+        ],
+        "keys": [
+          "record_12585627-bf46-48a4-8689-a052ef7a1329"
+        ],
+        "values": [
+          {
+            "id": "record_12585627-bf46-48a4-8689-a052ef7a1329",
+            "profileId": "prompt-vault-prompt",
+            "profileVersion": "1.0",
+            "recordType": "prompt",
+            "identityKey": "prompt-vault-prompt::historical-v2::applied",
+            "displayName": "Compiler recipe checklist",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "historical-v2",
+              "slug": "applied",
+              "title": "Compiler recipe checklist"
+            },
+            "evidence": [],
+            "fingerprint": "acb782d5dddc017c9578257a2814d298103fee4dba85fd9ed3371cd735353be8",
+            "verification": "unverified",
+            "createdAt": "2026-09-29T21:04:29.916Z",
+            "updatedAt": "2026-09-29T21:04:29.916Z",
+            "batchId": "batch_62964ea5-ee38-49d5-a254-e0374ca42f82"
+          }
+        ]
+      },
+      {
+        "name": "meta",
+        "keyPath": "key",
+        "autoIncrement": false,
+        "indexes": [],
+        "keys": [
+          "workspace"
+        ],
+        "values": [
+          {
+            "key": "workspace",
+            "revision": 3,
+            "createdAt": "2026-09-29T21:04:29.682Z",
+            "updatedAt": "2026-09-29T21:04:29.916Z",
+            "seeded": true
+          }
+        ]
+      },
+      {
+        "name": "previews",
+        "keyPath": "digest",
+        "autoIncrement": false,
+        "indexes": [],
+        "keys": [
+          "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b",
+          "eca5336feb1e8814b9f5995bb0aa94b19a121cc53a4579e90f4170bf13c466b1"
+        ],
+        "values": [
+          {
+            "digest": "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b",
+            "preview": {
+              "id": "preview_b3a68206-3692-4040-9b6f-f75b6937eb88",
+              "profileId": "prompt-vault-prompt",
+              "profileVersion": "1.0",
+              "workspaceRevision": 2,
+              "createdAt": "2026-09-29T21:04:29.826Z",
+              "pack": {
+                "kind": "nw.infusion-pack",
+                "schemaVersion": "1.0",
+                "target": {
+                  "app": "app-prompt-vault",
+                  "profile": "prompt-vault-prompt",
+                  "profileVersion": "1.0"
+                },
+                "source": {
+                  "kind": "manual",
+                  "sourceName": "Historical v2 synthetic fixture",
+                  "verification": "official"
+                },
+                "records": [
+                  {
+                    "data": {
+                      "namespace": "historical-v2",
+                      "slug": "applied",
+                      "title": "Compiler recipe checklist",
+                      "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result."
+                    },
+                    "evidence": []
+                  }
+                ]
+              },
+              "decisions": [
+                {
+                  "candidateId": "candidate_1_acb782d5dddc",
+                  "recordIndex": 0,
+                  "operation": "auto",
+                  "status": "new",
+                  "identityKey": "prompt-vault-prompt::historical-v2::applied",
+                  "displayName": "Compiler recipe checklist",
+                  "normalizedData": {
+                    "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+                    "namespace": "historical-v2",
+                    "slug": "applied",
+                    "title": "Compiler recipe checklist"
+                  },
+                  "evidence": [],
+                  "fingerprint": "acb782d5dddc017c9578257a2814d298103fee4dba85fd9ed3371cd735353be8",
+                  "diffs": [
+                    {
+                      "field": "namespace",
+                      "kind": "add",
+                      "candidate": "historical-v2"
+                    },
+                    {
+                      "field": "slug",
+                      "kind": "add",
+                      "candidate": "applied"
+                    },
+                    {
+                      "field": "title",
+                      "kind": "add",
+                      "candidate": "Compiler recipe checklist"
+                    },
+                    {
+                      "field": "body",
+                      "kind": "add",
+                      "candidate": "Describe the reusable reference workflow with explicit inputs and a clear expected result."
+                    }
+                  ],
+                  "issues": [],
+                  "usefulness": {
+                    "completeness": 23,
+                    "novelty": 30,
+                    "specificity": 8,
+                    "provenance": 0,
+                    "structure": 5,
+                    "total": 66
+                  },
+                  "selected": true
+                }
+              ],
+              "summary": {
+                "total": 1,
+                "new": 1,
+                "enrichExisting": 0,
+                "exactDuplicates": 0,
+                "probableDuplicates": 0,
+                "conflicts": 0,
+                "invalid": 0,
+                "lowValue": 0,
+                "unsupported": 0,
+                "selected": 1
+              },
+              "digest": "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b"
+            },
+            "persistedAt": "2026-09-29T21:04:29.826Z",
+            "state": "applied",
+            "appliedReceiptId": "receipt_a78ab800-9a46-40ed-90b6-d2de47fcc59d"
+          },
+          {
+            "digest": "eca5336feb1e8814b9f5995bb0aa94b19a121cc53a4579e90f4170bf13c466b1",
+            "preview": {
+              "id": "preview_c2c85582-925e-41d2-9283-af72a8fe1f75",
+              "profileId": "prompt-vault-prompt",
+              "profileVersion": "1.0",
+              "workspaceRevision": 3,
+              "createdAt": "2026-09-29T21:04:30.038Z",
+              "pack": {
+                "kind": "nw.infusion-pack",
+                "schemaVersion": "1.0",
+                "target": {
+                  "app": "app-prompt-vault",
+                  "profile": "prompt-vault-prompt",
+                  "profileVersion": "1.0"
+                },
+                "source": {
+                  "kind": "manual",
+                  "sourceName": "Historical v2 synthetic fixture",
+                  "verification": "official"
+                },
+                "records": [
+                  {
+                    "data": {
+                      "namespace": "historical-v2",
+                      "slug": "active",
+                      "title": "Ocean atlas navigation",
+                      "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result."
+                    },
+                    "evidence": []
+                  }
+                ]
+              },
+              "decisions": [
+                {
+                  "candidateId": "candidate_1_a17d04a35b08",
+                  "recordIndex": 0,
+                  "operation": "auto",
+                  "status": "new",
+                  "identityKey": "prompt-vault-prompt::historical-v2::active",
+                  "displayName": "Ocean atlas navigation",
+                  "normalizedData": {
+                    "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+                    "namespace": "historical-v2",
+                    "slug": "active",
+                    "title": "Ocean atlas navigation"
+                  },
+                  "evidence": [],
+                  "fingerprint": "a17d04a35b08bccf32fb93e285a0e8c0d30e2cb46a24f1bbd6c53eff2ee5aeb1",
+                  "diffs": [
+                    {
+                      "field": "namespace",
+                      "kind": "add",
+                      "candidate": "historical-v2"
+                    },
+                    {
+                      "field": "slug",
+                      "kind": "add",
+                      "candidate": "active"
+                    },
+                    {
+                      "field": "title",
+                      "kind": "add",
+                      "candidate": "Ocean atlas navigation"
+                    },
+                    {
+                      "field": "body",
+                      "kind": "add",
+                      "candidate": "Describe the reusable reference workflow with explicit inputs and a clear expected result."
+                    }
+                  ],
+                  "issues": [],
+                  "usefulness": {
+                    "completeness": 23,
+                    "novelty": 30,
+                    "specificity": 8,
+                    "provenance": 0,
+                    "structure": 5,
+                    "total": 66
+                  },
+                  "selected": true
+                }
+              ],
+              "summary": {
+                "total": 1,
+                "new": 1,
+                "enrichExisting": 0,
+                "exactDuplicates": 0,
+                "probableDuplicates": 0,
+                "conflicts": 0,
+                "invalid": 0,
+                "lowValue": 0,
+                "unsupported": 0,
+                "selected": 1
+              },
+              "digest": "eca5336feb1e8814b9f5995bb0aa94b19a121cc53a4579e90f4170bf13c466b1"
+            },
+            "persistedAt": "2026-09-29T21:04:30.038Z",
+            "state": "active"
+          }
+        ]
+      },
+      {
+        "name": "receipts",
+        "keyPath": "previewDigest",
+        "autoIncrement": false,
+        "indexes": [],
+        "keys": [
+          "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b"
+        ],
+        "values": [
+          {
+            "id": "receipt_a78ab800-9a46-40ed-90b6-d2de47fcc59d",
+            "previewDigest": "a1a304d4b8c660982e2cabc9220f92e3eb36f4658f4042faf786d6595b5bd62b",
+            "previewId": "preview_b3a68206-3692-4040-9b6f-f75b6937eb88",
+            "profileId": "prompt-vault-prompt",
+            "profileVersion": "1.0",
+            "workspaceRevisionBefore": 2,
+            "workspaceRevisionAfter": 3,
+            "selectedCandidateIds": [
+              "candidate_1_acb782d5dddc"
+            ],
+            "selectedIdentityKeys": [
+              "prompt-vault-prompt::historical-v2::applied"
+            ],
+            "batchId": "batch_62964ea5-ee38-49d5-a254-e0374ca42f82",
+            "appliedAt": "2026-09-29T21:04:29.916Z"
+          }
+        ]
+      }
+    ]
+  }
+}

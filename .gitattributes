@@ -1,0 +1,3 @@
+# Keep text files LF-normalized in every checkout so Prettier's required LF
+# output is reproducible on Windows as well as Unix-like hosts.
+* text=auto eol=lf

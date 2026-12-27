@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nw-data-infusion"
+version = "0.1.0"
+description = "Stdlib companion CLI for Nobodyworld LLM Data Infusion Pack validation and preview."
+requires-python = ">=3.11"
+
+license = { text = "Proprietary - all rights reserved" }
+keywords = ["llm", "data-import", "deduplication", "schema", "local-first"]
+
+[project.scripts]
+nw-infusion = "nw_data_infusion.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "digest",
+    "preview",
+    "persistedAt",
+    "state"
+  ],
+  "properties": {
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "preview": {
+      "$ref": "https://nobodyworld.local/schemas/preview-result.v1.schema.json"
+    },
+    "persistedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "active",
+        "applied",
+        "invalidated"
+      ]
+    },
+    "appliedReceiptId": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

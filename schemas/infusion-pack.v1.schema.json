@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+  "title": "Nobodyworld Infusion Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schemaVersion", "target", "source", "records"],
+  "properties": {
+    "kind": { "const": "nw.infusion-pack" },
+    "schemaVersion": { "const": "1.0" },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "profile", "profileVersion"],
+      "properties": {
+        "app": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "profile": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,79}$" },
+        "profileVersion": { "type": "string", "minLength": 1, "maxLength": 40 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["llm", "official-dataset", "curated", "manual", "migration", "unknown"] },
+        "generator": { "type": "string", "maxLength": 200 },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "verification": { "enum": ["unverified", "reviewed", "source-backed", "official"] },
+        "promptDigest": { "type": "string", "maxLength": 200 },
+        "sourceName": { "type": "string", "maxLength": 300 },
+        "sourceUrl": { "type": "string", "format": "uri", "maxLength": 2000 },
+        "sourceVintage": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data"],
+        "properties": {
+          "recordType": { "type": "string", "maxLength": 100 },
+          "operation": { "enum": ["add", "enrich_missing_fields", "relate", "alias", "classify"] },
+          "identity": { "type": "object" },
+          "data": { "type": "object" },
+          "evidence": {
+            "type": "array",
+            "maxItems": 100,
+            "items": { "$ref": "#/$defs/evidence" }
+          },
+          "note": { "type": "string", "maxLength": 2000 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "maxLength": 500 },
+        "provider": { "type": "string", "maxLength": 300 },
+        "url": { "type": "string", "format": "uri", "maxLength": 2000 },
+        "sourceRecordId": { "type": "string", "maxLength": 300 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "effectiveFrom": { "type": "string", "format": "date-time" },
+        "effectiveTo": { "type": "string", "format": "date-time" },
+        "note": { "type": "string", "maxLength": 2000 }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "schemaVersion", "target", "recordType", "recordSchemaId", "profileDigest", "instructions", "exampleRecord", "existingStudioIdentityKeys", "limits", "expectedOutput", "generationBriefDigest"],
+  "properties": {
+    "kind": { "const": "nw.infusion-generation-brief" },
+    "schemaVersion": { "const": "1.0" },
+    "target": { "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/properties/target" },
+    "recordType": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "recordSchemaId": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "adapter": { "$ref": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json#/properties/adapter" },
+    "profileDigest": { "$ref": "#/$defs/digest" },
+    "instructions": { "type": "string", "minLength": 1, "maxLength": 500000 },
+    "exampleRecord": { "type": "object" },
+    "existingStudioIdentityKeys": { "type": "array", "maxItems": 200, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 2000 } },
+    "limits": {
+      "type": "object", "additionalProperties": false, "required": ["maxRecords", "manifestLimit"],
+      "properties": { "maxRecords": { "type": "integer", "minimum": 1, "maximum": 10000 }, "manifestLimit": { "type": "integer", "minimum": 0, "maximum": 200 } }
+    },
+    "expectedOutput": { "const": "nw.infusion-pack@1.0" },
+    "generationBriefDigest": { "$ref": "#/$defs/digest" }
+  },
+  "$defs": { "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+}

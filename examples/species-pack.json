@@ -1,0 +1,38 @@
+{
+  "kind": "nw.infusion-pack",
+  "schemaVersion": "1.0",
+  "target": {
+    "app": "app-identification-fish / future animal catalog",
+    "profile": "texas-species-reference",
+    "profileVersion": "1.0"
+  },
+  "source": {
+    "kind": "curated",
+    "sourceName": "Demonstration species data",
+    "generatedAt": "2026-08-15T18:00:00Z",
+    "verification": "unverified"
+  },
+  "records": [
+    {
+      "recordType": "species",
+      "operation": "add",
+      "data": {
+        "scientificName": "Procyon lotor",
+        "commonName": "Raccoon",
+        "alternateNames": ["Common raccoon"],
+        "taxonomicClass": "Mammalia",
+        "taxonomicOrder": "Carnivora",
+        "taxonomicFamily": "Procyonidae",
+        "habitatTags": ["woodland", "wetland", "urban"],
+        "texasRegions": ["Piney Woods", "Gulf Prairies and Marshes"],
+        "description": "A highly adaptable nocturnal mammal with a distinctive facial mask and dexterous forepaws."
+      },
+      "evidence": [
+        {
+          "provider": "Demonstration only",
+          "note": "Verify against an authoritative taxonomic source before production use."
+        }
+      ]
+    }
+  ]
+}

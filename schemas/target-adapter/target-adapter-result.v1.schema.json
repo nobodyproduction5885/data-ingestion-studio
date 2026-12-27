@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/target-adapter-result.v1.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "error"
+      ],
+      "properties": {
+        "ok": {
+          "const": false
+        },
+        "error": {
+          "$ref": "https://nobodyworld.local/schemas/target-adapter/target-adapter-failure.v1.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ok",
+        "value"
+      ],
+      "properties": {
+        "ok": {
+          "const": true
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json"
+            },
+            {
+              "$ref": "https://nobodyworld.local/schemas/target-adapter/catalog-manifest-page.v1.schema.json"
+            },
+            {
+              "$ref": "https://nobodyworld.local/schemas/target-adapter/target-apply-receipt.v1.schema.json"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

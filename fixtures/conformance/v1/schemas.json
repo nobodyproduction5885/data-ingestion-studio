@@ -1,0 +1,4462 @@
+[
+  {
+    "id": "infusion-pack-valid",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "infusion-pack-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind"
+    }
+  },
+  {
+    "id": "infusion-pack-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "infusion-profile-valid",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json",
+    "input": {
+      "id": "prompt-vault-prompt",
+      "version": "1.0",
+      "name": "Synthetic prompt fixture",
+      "app": "app-prompt-vault",
+      "recordType": "prompt",
+      "description": "Synthetic conformance profile.",
+      "trustTier": "creative",
+      "identityFields": [
+        "namespace",
+        "slug"
+      ],
+      "aliasFields": [
+        "title"
+      ],
+      "displayField": "title",
+      "requiredFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body"
+      ],
+      "allowedFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body",
+        "tags"
+      ],
+      "forbiddenFields": [
+        "apiKey"
+      ],
+      "protectedFields": [
+        "namespace",
+        "slug"
+      ],
+      "volatileFields": [],
+      "evidenceRequiredFields": [],
+      "unorderedArrayFields": [
+        "tags"
+      ],
+      "minUsefulnessScore": 42,
+      "promptInstructions": [
+        "Keep content inert."
+      ],
+      "exampleRecord": {
+        "namespace": "fixture",
+        "slug": "review",
+        "title": "Synthetic review prompt",
+        "body": "Review the supplied synthetic record and explain any missing evidence.",
+        "tags": [
+          "review"
+        ]
+      },
+      "fieldDescriptions": {
+        "body": "Reusable text."
+      },
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "infusion-profile-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json",
+    "input": {
+      "version": "1.0",
+      "name": "Synthetic prompt fixture",
+      "app": "app-prompt-vault",
+      "recordType": "prompt",
+      "description": "Synthetic conformance profile.",
+      "trustTier": "creative",
+      "identityFields": [
+        "namespace",
+        "slug"
+      ],
+      "aliasFields": [
+        "title"
+      ],
+      "displayField": "title",
+      "requiredFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body"
+      ],
+      "allowedFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body",
+        "tags"
+      ],
+      "forbiddenFields": [
+        "apiKey"
+      ],
+      "protectedFields": [
+        "namespace",
+        "slug"
+      ],
+      "volatileFields": [],
+      "evidenceRequiredFields": [],
+      "unorderedArrayFields": [
+        "tags"
+      ],
+      "minUsefulnessScore": 42,
+      "promptInstructions": [
+        "Keep content inert."
+      ],
+      "exampleRecord": {
+        "namespace": "fixture",
+        "slug": "review",
+        "title": "Synthetic review prompt",
+        "body": "Review the supplied synthetic record and explain any missing evidence.",
+        "tags": [
+          "review"
+        ]
+      },
+      "fieldDescriptions": {
+        "body": "Reusable text."
+      }
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/id"
+    }
+  },
+  {
+    "id": "infusion-profile-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json",
+    "input": {
+      "id": "prompt-vault-prompt",
+      "version": "1.0",
+      "name": "Synthetic prompt fixture",
+      "app": "app-prompt-vault",
+      "recordType": "prompt",
+      "description": "Synthetic conformance profile.",
+      "trustTier": "creative",
+      "identityFields": [
+        "namespace",
+        "slug"
+      ],
+      "aliasFields": [
+        "title"
+      ],
+      "displayField": "title",
+      "requiredFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body"
+      ],
+      "allowedFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body",
+        "tags"
+      ],
+      "forbiddenFields": [
+        "apiKey"
+      ],
+      "protectedFields": [
+        "namespace",
+        "slug"
+      ],
+      "volatileFields": [],
+      "evidenceRequiredFields": [],
+      "unorderedArrayFields": [
+        "tags"
+      ],
+      "minUsefulnessScore": 42,
+      "promptInstructions": [
+        "Keep content inert."
+      ],
+      "exampleRecord": {
+        "namespace": "fixture",
+        "slug": "review",
+        "title": "Synthetic review prompt",
+        "body": "Review the supplied synthetic record and explain any missing evidence.",
+        "tags": [
+          "review"
+        ]
+      },
+      "fieldDescriptions": {
+        "body": "Reusable text."
+      },
+      "unexpected": true,
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-texas-species-reference-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-texas-species-reference.v1.schema.json",
+    "input": {
+      "scientificName": "Lynx rufus",
+      "commonName": "Synthetic cat"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-texas-species-reference-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-texas-species-reference.v1.schema.json",
+    "input": {
+      "commonName": "Synthetic cat"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/scientificName"
+    }
+  },
+  {
+    "id": "record-texas-species-reference-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-texas-species-reference.v1.schema.json",
+    "input": {
+      "scientificName": "Lynx rufus",
+      "commonName": "Synthetic cat",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-prompt-vault-prompt-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "title": "Synthetic review prompt",
+      "body": "Review the supplied synthetic record and explain any missing evidence.",
+      "tags": [
+        "review"
+      ]
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-prompt-vault-prompt-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+    "input": {
+      "slug": "review",
+      "title": "Synthetic review prompt",
+      "body": "Review the supplied synthetic record and explain any missing evidence.",
+      "tags": [
+        "review"
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/namespace"
+    }
+  },
+  {
+    "id": "record-prompt-vault-prompt-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "title": "Synthetic review prompt",
+      "body": "Review the supplied synthetic record and explain any missing evidence.",
+      "tags": [
+        "review"
+      ],
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-true-false-assessment-question-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-true-false-assessment-question.v1.schema.json",
+    "input": {
+      "packId": "fixture",
+      "questionId": "clarity",
+      "prompt": "The synthetic goal is clear.",
+      "primaryMeasureId": "clarity",
+      "truePoints": 2,
+      "falsePoints": -2,
+      "contributionRationale": "A synthetic structural example."
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-true-false-assessment-question-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-true-false-assessment-question.v1.schema.json",
+    "input": {
+      "questionId": "clarity",
+      "prompt": "The synthetic goal is clear.",
+      "primaryMeasureId": "clarity",
+      "truePoints": 2,
+      "falsePoints": -2,
+      "contributionRationale": "A synthetic structural example."
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/packId"
+    }
+  },
+  {
+    "id": "record-true-false-assessment-question-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-true-false-assessment-question.v1.schema.json",
+    "input": {
+      "packId": "fixture",
+      "questionId": "clarity",
+      "prompt": "The synthetic goal is clear.",
+      "primaryMeasureId": "clarity",
+      "truePoints": 2,
+      "falsePoints": -2,
+      "contributionRationale": "A synthetic structural example.",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-planner-template-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-planner-template.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "templateId": "review",
+      "title": "Synthetic template",
+      "buckets": [
+        {
+          "id": "quality",
+          "title": "Quality"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "check",
+          "title": "Check evidence",
+          "dependsOn": []
+        }
+      ]
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-planner-template-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-planner-template.v1.schema.json",
+    "input": {
+      "templateId": "review",
+      "title": "Synthetic template",
+      "buckets": [
+        {
+          "id": "quality",
+          "title": "Quality"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "check",
+          "title": "Check evidence",
+          "dependsOn": []
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/namespace"
+    }
+  },
+  {
+    "id": "record-planner-template-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-planner-template.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "templateId": "review",
+      "title": "Synthetic template",
+      "buckets": [
+        {
+          "id": "quality",
+          "title": "Quality"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "check",
+          "title": "Check evidence",
+          "dependsOn": []
+        }
+      ],
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-ontology-term-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-ontology-term.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "term": "review",
+      "definition": "Comparison of candidate records against a target-owned contract."
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-ontology-term-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-ontology-term.v1.schema.json",
+    "input": {
+      "term": "review",
+      "definition": "Comparison of candidate records against a target-owned contract."
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/namespace"
+    }
+  },
+  {
+    "id": "record-ontology-term-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-ontology-term.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "term": "review",
+      "definition": "Comparison of candidate records against a target-owned contract.",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "record-knowledge-article-valid",
+    "schemaId": "https://nobodyworld.local/schemas/record-knowledge-article.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "title": "Synthetic article",
+      "content": "Structural validity never establishes factual truth."
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "record-knowledge-article-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/record-knowledge-article.v1.schema.json",
+    "input": {
+      "slug": "review",
+      "title": "Synthetic article",
+      "content": "Structural validity never establishes factual truth."
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/namespace"
+    }
+  },
+  {
+    "id": "record-knowledge-article-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/record-knowledge-article.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "title": "Synthetic article",
+      "content": "Structural validity never establishes factual truth.",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "preview-result-valid",
+    "schemaId": "https://nobodyworld.local/schemas/preview-result.v1.schema.json",
+    "input": {
+      "id": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevision": 0,
+      "createdAt": "2026-09-01T00:00:00.000Z",
+      "pack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "generatedAt": "2026-09-01T00:00:00.000Z",
+          "verification": "official",
+          "sourceUrl": "https://example.invalid/source"
+        },
+        "records": [
+          {
+            "data": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "candidateId": "candidate_fixture",
+          "recordIndex": 0,
+          "operation": "auto",
+          "status": "new",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "normalizedData": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "diffs": [
+            {
+              "field": "title",
+              "kind": "add",
+              "candidate": "Synthetic review prompt"
+            }
+          ],
+          "issues": [],
+          "usefulness": {
+            "completeness": 24,
+            "novelty": 30,
+            "specificity": 12,
+            "provenance": 8,
+            "structure": 5,
+            "total": 79
+          },
+          "selected": true
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "new": 1,
+        "enrichExisting": 0,
+        "exactDuplicates": 0,
+        "probableDuplicates": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "lowValue": 0,
+        "unsupported": 0,
+        "selected": 1
+      },
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "preview-result-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/preview-result.v1.schema.json",
+    "input": {
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevision": 0,
+      "createdAt": "2026-09-01T00:00:00.000Z",
+      "pack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "generatedAt": "2026-09-01T00:00:00.000Z",
+          "verification": "official",
+          "sourceUrl": "https://example.invalid/source"
+        },
+        "records": [
+          {
+            "data": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "candidateId": "candidate_fixture",
+          "recordIndex": 0,
+          "operation": "auto",
+          "status": "new",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "normalizedData": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "diffs": [
+            {
+              "field": "title",
+              "kind": "add",
+              "candidate": "Synthetic review prompt"
+            }
+          ],
+          "issues": [],
+          "usefulness": {
+            "completeness": 24,
+            "novelty": 30,
+            "specificity": 12,
+            "provenance": 8,
+            "structure": 5,
+            "total": 79
+          },
+          "selected": true
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "new": 1,
+        "enrichExisting": 0,
+        "exactDuplicates": 0,
+        "probableDuplicates": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "lowValue": 0,
+        "unsupported": 0,
+        "selected": 1
+      },
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/id"
+    }
+  },
+  {
+    "id": "preview-result-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/preview-result.v1.schema.json",
+    "input": {
+      "id": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevision": 0,
+      "createdAt": "2026-09-01T00:00:00.000Z",
+      "pack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "generatedAt": "2026-09-01T00:00:00.000Z",
+          "verification": "official",
+          "sourceUrl": "https://example.invalid/source"
+        },
+        "records": [
+          {
+            "data": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "candidateId": "candidate_fixture",
+          "recordIndex": 0,
+          "operation": "auto",
+          "status": "new",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "normalizedData": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "diffs": [
+            {
+              "field": "title",
+              "kind": "add",
+              "candidate": "Synthetic review prompt"
+            }
+          ],
+          "issues": [],
+          "usefulness": {
+            "completeness": 24,
+            "novelty": 30,
+            "specificity": 12,
+            "provenance": 8,
+            "structure": 5,
+            "total": 79
+          },
+          "selected": true
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "new": 1,
+        "enrichExisting": 0,
+        "exactDuplicates": 0,
+        "probableDuplicates": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "lowValue": 0,
+        "unsupported": 0,
+        "selected": 1
+      },
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "persisted-preview-valid",
+    "schemaId": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json",
+    "input": {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "preview": {
+        "id": "preview_fixture",
+        "profileId": "prompt-vault-prompt",
+        "profileVersion": "1.0",
+        "workspaceRevision": 0,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "pack": {
+          "kind": "nw.infusion-pack",
+          "schemaVersion": "1.0",
+          "target": {
+            "app": "app-prompt-vault",
+            "profile": "prompt-vault-prompt",
+            "profileVersion": "1.0"
+          },
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "records": [
+            {
+              "data": {
+                "namespace": "fixture",
+                "slug": "review",
+                "title": "Synthetic review prompt",
+                "body": "Review the supplied synthetic record and explain any missing evidence.",
+                "tags": [
+                  "review"
+                ]
+              },
+              "evidence": [
+                {
+                  "provider": "Synthetic fixture",
+                  "url": "https://example.invalid/source",
+                  "retrievedAt": "2026-09-01T00:00:00.000Z"
+                }
+              ]
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "candidateId": "candidate_fixture",
+            "recordIndex": 0,
+            "operation": "auto",
+            "status": "new",
+            "identityKey": "prompt-vault-prompt::fixture::review",
+            "displayName": "Synthetic review prompt",
+            "normalizedData": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ],
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "diffs": [
+              {
+                "field": "title",
+                "kind": "add",
+                "candidate": "Synthetic review prompt"
+              }
+            ],
+            "issues": [],
+            "usefulness": {
+              "completeness": 24,
+              "novelty": 30,
+              "specificity": 12,
+              "provenance": 8,
+              "structure": 5,
+              "total": 79
+            },
+            "selected": true
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "new": 1,
+          "enrichExisting": 0,
+          "exactDuplicates": 0,
+          "probableDuplicates": 0,
+          "conflicts": 0,
+          "invalid": 0,
+          "lowValue": 0,
+          "unsupported": 0,
+          "selected": 1
+        },
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "persistedAt": "2026-09-01T00:00:00.000Z",
+      "state": "active"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "persisted-preview-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json",
+    "input": {
+      "preview": {
+        "id": "preview_fixture",
+        "profileId": "prompt-vault-prompt",
+        "profileVersion": "1.0",
+        "workspaceRevision": 0,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "pack": {
+          "kind": "nw.infusion-pack",
+          "schemaVersion": "1.0",
+          "target": {
+            "app": "app-prompt-vault",
+            "profile": "prompt-vault-prompt",
+            "profileVersion": "1.0"
+          },
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "records": [
+            {
+              "data": {
+                "namespace": "fixture",
+                "slug": "review",
+                "title": "Synthetic review prompt",
+                "body": "Review the supplied synthetic record and explain any missing evidence.",
+                "tags": [
+                  "review"
+                ]
+              },
+              "evidence": [
+                {
+                  "provider": "Synthetic fixture",
+                  "url": "https://example.invalid/source",
+                  "retrievedAt": "2026-09-01T00:00:00.000Z"
+                }
+              ]
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "candidateId": "candidate_fixture",
+            "recordIndex": 0,
+            "operation": "auto",
+            "status": "new",
+            "identityKey": "prompt-vault-prompt::fixture::review",
+            "displayName": "Synthetic review prompt",
+            "normalizedData": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ],
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "diffs": [
+              {
+                "field": "title",
+                "kind": "add",
+                "candidate": "Synthetic review prompt"
+              }
+            ],
+            "issues": [],
+            "usefulness": {
+              "completeness": 24,
+              "novelty": 30,
+              "specificity": 12,
+              "provenance": 8,
+              "structure": 5,
+              "total": 79
+            },
+            "selected": true
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "new": 1,
+          "enrichExisting": 0,
+          "exactDuplicates": 0,
+          "probableDuplicates": 0,
+          "conflicts": 0,
+          "invalid": 0,
+          "lowValue": 0,
+          "unsupported": 0,
+          "selected": 1
+        },
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "persistedAt": "2026-09-01T00:00:00.000Z",
+      "state": "active"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/digest"
+    }
+  },
+  {
+    "id": "persisted-preview-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json",
+    "input": {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "preview": {
+        "id": "preview_fixture",
+        "profileId": "prompt-vault-prompt",
+        "profileVersion": "1.0",
+        "workspaceRevision": 0,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "pack": {
+          "kind": "nw.infusion-pack",
+          "schemaVersion": "1.0",
+          "target": {
+            "app": "app-prompt-vault",
+            "profile": "prompt-vault-prompt",
+            "profileVersion": "1.0"
+          },
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "records": [
+            {
+              "data": {
+                "namespace": "fixture",
+                "slug": "review",
+                "title": "Synthetic review prompt",
+                "body": "Review the supplied synthetic record and explain any missing evidence.",
+                "tags": [
+                  "review"
+                ]
+              },
+              "evidence": [
+                {
+                  "provider": "Synthetic fixture",
+                  "url": "https://example.invalid/source",
+                  "retrievedAt": "2026-09-01T00:00:00.000Z"
+                }
+              ]
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "candidateId": "candidate_fixture",
+            "recordIndex": 0,
+            "operation": "auto",
+            "status": "new",
+            "identityKey": "prompt-vault-prompt::fixture::review",
+            "displayName": "Synthetic review prompt",
+            "normalizedData": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ],
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "diffs": [
+              {
+                "field": "title",
+                "kind": "add",
+                "candidate": "Synthetic review prompt"
+              }
+            ],
+            "issues": [],
+            "usefulness": {
+              "completeness": 24,
+              "novelty": 30,
+              "specificity": 12,
+              "provenance": 8,
+              "structure": 5,
+              "total": 79
+            },
+            "selected": true
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "new": 1,
+          "enrichExisting": 0,
+          "exactDuplicates": 0,
+          "probableDuplicates": 0,
+          "conflicts": 0,
+          "invalid": 0,
+          "lowValue": 0,
+          "unsupported": 0,
+          "selected": 1
+        },
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "persistedAt": "2026-09-01T00:00:00.000Z",
+      "state": "active",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "apply-by-digest-request-valid",
+    "schemaId": "https://nobodyworld.local/schemas/apply-by-digest-request.v1.schema.json",
+    "input": {
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "resolutionIds": [],
+      "expectedWorkspaceRevision": 0
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "apply-by-digest-request-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/apply-by-digest-request.v1.schema.json",
+    "input": {
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "resolutionIds": [],
+      "expectedWorkspaceRevision": 0
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/previewDigest"
+    }
+  },
+  {
+    "id": "apply-by-digest-request-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/apply-by-digest-request.v1.schema.json",
+    "input": {
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "resolutionIds": [],
+      "expectedWorkspaceRevision": 0,
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "apply-receipt-valid",
+    "schemaId": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json",
+    "input": {
+      "id": "receipt_fixture",
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previewId": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevisionBefore": 0,
+      "workspaceRevisionAfter": 1,
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "selectedIdentityKeys": [
+        "prompt-vault-prompt::fixture::review"
+      ],
+      "batchId": "batch_fixture",
+      "appliedAt": "2026-09-01T00:00:00.000Z"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "apply-receipt-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json",
+    "input": {
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previewId": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevisionBefore": 0,
+      "workspaceRevisionAfter": 1,
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "selectedIdentityKeys": [
+        "prompt-vault-prompt::fixture::review"
+      ],
+      "batchId": "batch_fixture",
+      "appliedAt": "2026-09-01T00:00:00.000Z"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/id"
+    }
+  },
+  {
+    "id": "apply-receipt-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json",
+    "input": {
+      "id": "receipt_fixture",
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previewId": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevisionBefore": 0,
+      "workspaceRevisionAfter": 1,
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "selectedIdentityKeys": [
+        "prompt-vault-prompt::fixture::review"
+      ],
+      "batchId": "batch_fixture",
+      "appliedAt": "2026-09-01T00:00:00.000Z",
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "workspace-backup-valid",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "1.0",
+      "exportedAt": "2026-09-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 1,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "updatedAt": "2026-09-01T00:00:00.000Z",
+        "seeded": true
+      },
+      "catalog": [
+        {
+          "id": "record_fixture",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "recordType": "prompt",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verification": "unverified",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-01T00:00:00.000Z",
+          "batchId": "batch_fixture"
+        }
+      ],
+      "batches": [
+        {
+          "id": "batch_fixture",
+          "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "appliedAt": "2026-09-01T00:00:00.000Z",
+          "workspaceRevisionBefore": 0,
+          "workspaceRevisionAfter": 1,
+          "operations": [
+            {
+              "kind": "add",
+              "recordId": "record_fixture"
+            },
+            {
+              "kind": "update",
+              "recordId": "record_fixture",
+              "before": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              },
+              "after": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              }
+            }
+          ],
+          "addedCount": 1,
+          "enrichedCount": 1,
+          "skippedCount": 0
+        }
+      ]
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "workspace-backup-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+    "input": {
+      "schemaVersion": "1.0",
+      "exportedAt": "2026-09-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 1,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "updatedAt": "2026-09-01T00:00:00.000Z",
+        "seeded": true
+      },
+      "catalog": [
+        {
+          "id": "record_fixture",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "recordType": "prompt",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verification": "unverified",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-01T00:00:00.000Z",
+          "batchId": "batch_fixture"
+        }
+      ],
+      "batches": [
+        {
+          "id": "batch_fixture",
+          "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "appliedAt": "2026-09-01T00:00:00.000Z",
+          "workspaceRevisionBefore": 0,
+          "workspaceRevisionAfter": 1,
+          "operations": [
+            {
+              "kind": "add",
+              "recordId": "record_fixture"
+            },
+            {
+              "kind": "update",
+              "recordId": "record_fixture",
+              "before": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              },
+              "after": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              }
+            }
+          ],
+          "addedCount": 1,
+          "enrichedCount": 1,
+          "skippedCount": 0
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind"
+    }
+  },
+  {
+    "id": "workspace-backup-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "1.0",
+      "exportedAt": "2026-09-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 1,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "updatedAt": "2026-09-01T00:00:00.000Z",
+        "seeded": true
+      },
+      "catalog": [
+        {
+          "id": "record_fixture",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "recordType": "prompt",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verification": "unverified",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-01T00:00:00.000Z",
+          "batchId": "batch_fixture"
+        }
+      ],
+      "batches": [
+        {
+          "id": "batch_fixture",
+          "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "appliedAt": "2026-09-01T00:00:00.000Z",
+          "workspaceRevisionBefore": 0,
+          "workspaceRevisionAfter": 1,
+          "operations": [
+            {
+              "kind": "add",
+              "recordId": "record_fixture"
+            },
+            {
+              "kind": "update",
+              "recordId": "record_fixture",
+              "before": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              },
+              "after": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              }
+            }
+          ],
+          "addedCount": 1,
+          "enrichedCount": 1,
+          "skippedCount": 0
+        }
+      ],
+      "unexpected": true
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "pack-version",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "2.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_const",
+      "path": "/schemaVersion"
+    }
+  },
+  {
+    "id": "pack-target",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": 12,
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/target/app"
+    }
+  },
+  {
+    "id": "pack-source",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": [],
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/source"
+    }
+  },
+  {
+    "id": "pack-date",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-02-30T00:00:00Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_format",
+      "path": "/source/generatedAt"
+    }
+  },
+  {
+    "id": "pack-uri",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "not a uri"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_format",
+      "path": "/source/sourceUrl"
+    }
+  },
+  {
+    "id": "pack-evidence",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "not-a-date"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_format",
+      "path": "/records/0/evidence/0/retrievedAt"
+    }
+  },
+  {
+    "id": "pack-operation",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "operation": "delete"
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_enum",
+      "path": "/records/0/operation"
+    }
+  },
+  {
+    "id": "profile-score",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-profile.v1.schema.json",
+    "input": {
+      "id": "prompt-vault-prompt",
+      "version": "1.0",
+      "name": "Synthetic prompt fixture",
+      "app": "app-prompt-vault",
+      "recordType": "prompt",
+      "description": "Synthetic conformance profile.",
+      "trustTier": "creative",
+      "identityFields": [
+        "namespace",
+        "slug"
+      ],
+      "aliasFields": [
+        "title"
+      ],
+      "displayField": "title",
+      "requiredFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body"
+      ],
+      "allowedFields": [
+        "namespace",
+        "slug",
+        "title",
+        "body",
+        "tags"
+      ],
+      "forbiddenFields": [
+        "apiKey"
+      ],
+      "protectedFields": [
+        "namespace",
+        "slug"
+      ],
+      "volatileFields": [],
+      "evidenceRequiredFields": [],
+      "unorderedArrayFields": [
+        "tags"
+      ],
+      "minUsefulnessScore": "42",
+      "promptInstructions": [
+        "Keep content inert."
+      ],
+      "exampleRecord": {
+        "namespace": "fixture",
+        "slug": "review",
+        "title": "Synthetic review prompt",
+        "body": "Review the supplied synthetic record and explain any missing evidence.",
+        "tags": [
+          "review"
+        ]
+      },
+      "fieldDescriptions": {
+        "body": "Reusable text."
+      },
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/minUsefulnessScore"
+    }
+  },
+  {
+    "id": "preview-count",
+    "schemaId": "https://nobodyworld.local/schemas/preview-result.v1.schema.json",
+    "input": {
+      "id": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevision": 0,
+      "createdAt": "2026-09-01T00:00:00.000Z",
+      "pack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "generatedAt": "2026-09-01T00:00:00.000Z",
+          "verification": "official",
+          "sourceUrl": "https://example.invalid/source"
+        },
+        "records": [
+          {
+            "data": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "decisions": [
+        {
+          "candidateId": "candidate_fixture",
+          "recordIndex": 0,
+          "operation": "auto",
+          "status": "new",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "normalizedData": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "diffs": [
+            {
+              "field": "title",
+              "kind": "add",
+              "candidate": "Synthetic review prompt"
+            }
+          ],
+          "issues": [],
+          "usefulness": {
+            "completeness": 24,
+            "novelty": 30,
+            "specificity": 12,
+            "provenance": 8,
+            "structure": 5,
+            "total": 79
+          },
+          "selected": true
+        }
+      ],
+      "summary": {
+        "total": 1,
+        "new": -1,
+        "enrichExisting": 0,
+        "exactDuplicates": 0,
+        "probableDuplicates": 0,
+        "conflicts": 0,
+        "invalid": 0,
+        "lowValue": 0,
+        "unsupported": 0,
+        "selected": 1
+      },
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_minimum",
+      "path": "/summary/new"
+    }
+  },
+  {
+    "id": "snapshot-state",
+    "schemaId": "https://nobodyworld.local/schemas/persisted-preview.v1.schema.json",
+    "input": {
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "preview": {
+        "id": "preview_fixture",
+        "profileId": "prompt-vault-prompt",
+        "profileVersion": "1.0",
+        "workspaceRevision": 0,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "pack": {
+          "kind": "nw.infusion-pack",
+          "schemaVersion": "1.0",
+          "target": {
+            "app": "app-prompt-vault",
+            "profile": "prompt-vault-prompt",
+            "profileVersion": "1.0"
+          },
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "records": [
+            {
+              "data": {
+                "namespace": "fixture",
+                "slug": "review",
+                "title": "Synthetic review prompt",
+                "body": "Review the supplied synthetic record and explain any missing evidence.",
+                "tags": [
+                  "review"
+                ]
+              },
+              "evidence": [
+                {
+                  "provider": "Synthetic fixture",
+                  "url": "https://example.invalid/source",
+                  "retrievedAt": "2026-09-01T00:00:00.000Z"
+                }
+              ]
+            }
+          ]
+        },
+        "decisions": [
+          {
+            "candidateId": "candidate_fixture",
+            "recordIndex": 0,
+            "operation": "auto",
+            "status": "new",
+            "identityKey": "prompt-vault-prompt::fixture::review",
+            "displayName": "Synthetic review prompt",
+            "normalizedData": {
+              "namespace": "fixture",
+              "slug": "review",
+              "title": "Synthetic review prompt",
+              "body": "Review the supplied synthetic record and explain any missing evidence.",
+              "tags": [
+                "review"
+              ]
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/source",
+                "retrievedAt": "2026-09-01T00:00:00.000Z"
+              }
+            ],
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "diffs": [
+              {
+                "field": "title",
+                "kind": "add",
+                "candidate": "Synthetic review prompt"
+              }
+            ],
+            "issues": [],
+            "usefulness": {
+              "completeness": 24,
+              "novelty": 30,
+              "specificity": 12,
+              "provenance": 8,
+              "structure": 5,
+              "total": 79
+            },
+            "selected": true
+          }
+        ],
+        "summary": {
+          "total": 1,
+          "new": 1,
+          "enrichExisting": 0,
+          "exactDuplicates": 0,
+          "probableDuplicates": 0,
+          "conflicts": 0,
+          "invalid": 0,
+          "lowValue": 0,
+          "unsupported": 0,
+          "selected": 1
+        },
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "persistedAt": "2026-09-01T00:00:00.000Z",
+      "state": "ready"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_enum",
+      "path": "/state"
+    }
+  },
+  {
+    "id": "request-revision",
+    "schemaId": "https://nobodyworld.local/schemas/apply-by-digest-request.v1.schema.json",
+    "input": {
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "selectedCandidateIds": [
+        "candidate_fixture"
+      ],
+      "resolutionIds": [],
+      "expectedWorkspaceRevision": 0.5
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/expectedWorkspaceRevision"
+    }
+  },
+  {
+    "id": "receipt-selection",
+    "schemaId": "https://nobodyworld.local/schemas/apply-receipt.v1.schema.json",
+    "input": {
+      "id": "receipt_fixture",
+      "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "previewId": "preview_fixture",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "workspaceRevisionBefore": 0,
+      "workspaceRevisionAfter": 1,
+      "selectedCandidateIds": [
+        "x",
+        "x"
+      ],
+      "selectedIdentityKeys": [
+        "prompt-vault-prompt::fixture::review"
+      ],
+      "batchId": "batch_fixture",
+      "appliedAt": "2026-09-01T00:00:00.000Z"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_uniqueItems",
+      "path": "/selectedCandidateIds"
+    }
+  },
+  {
+    "id": "backup-verification",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "1.0",
+      "exportedAt": "2026-09-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 1,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "updatedAt": "2026-09-01T00:00:00.000Z",
+        "seeded": true
+      },
+      "catalog": [
+        {
+          "id": "record_fixture",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "recordType": "prompt",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verification": "trusted",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-01T00:00:00.000Z",
+          "batchId": "batch_fixture"
+        }
+      ],
+      "batches": [
+        {
+          "id": "batch_fixture",
+          "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "appliedAt": "2026-09-01T00:00:00.000Z",
+          "workspaceRevisionBefore": 0,
+          "workspaceRevisionAfter": 1,
+          "operations": [
+            {
+              "kind": "add",
+              "recordId": "record_fixture"
+            },
+            {
+              "kind": "update",
+              "recordId": "record_fixture",
+              "before": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              },
+              "after": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              }
+            }
+          ],
+          "addedCount": 1,
+          "enrichedCount": 1,
+          "skippedCount": 0
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_enum",
+      "path": "/catalog/0/verification"
+    }
+  },
+  {
+    "id": "backup-count",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "1.0",
+      "exportedAt": "2026-09-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 1,
+        "createdAt": "2026-09-01T00:00:00.000Z",
+        "updatedAt": "2026-09-01T00:00:00.000Z",
+        "seeded": true
+      },
+      "catalog": [
+        {
+          "id": "record_fixture",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "recordType": "prompt",
+          "identityKey": "prompt-vault-prompt::fixture::review",
+          "displayName": "Synthetic review prompt",
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "verification": "unverified",
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "updatedAt": "2026-09-01T00:00:00.000Z",
+          "batchId": "batch_fixture"
+        }
+      ],
+      "batches": [
+        {
+          "id": "batch_fixture",
+          "previewDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "profileId": "prompt-vault-prompt",
+          "profileVersion": "1.0",
+          "source": {
+            "kind": "manual",
+            "generatedAt": "2026-09-01T00:00:00.000Z",
+            "verification": "official",
+            "sourceUrl": "https://example.invalid/source"
+          },
+          "createdAt": "2026-09-01T00:00:00.000Z",
+          "appliedAt": "2026-09-01T00:00:00.000Z",
+          "workspaceRevisionBefore": 0,
+          "workspaceRevisionAfter": 1,
+          "operations": [
+            {
+              "kind": "add",
+              "recordId": "record_fixture"
+            },
+            {
+              "kind": "update",
+              "recordId": "record_fixture",
+              "before": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              },
+              "after": {
+                "id": "record_fixture",
+                "profileId": "prompt-vault-prompt",
+                "profileVersion": "1.0",
+                "recordType": "prompt",
+                "identityKey": "prompt-vault-prompt::fixture::review",
+                "displayName": "Synthetic review prompt",
+                "data": {
+                  "namespace": "fixture",
+                  "slug": "review",
+                  "title": "Synthetic review prompt",
+                  "body": "Review the supplied synthetic record and explain any missing evidence.",
+                  "tags": [
+                    "review"
+                  ]
+                },
+                "evidence": [
+                  {
+                    "provider": "Synthetic fixture",
+                    "url": "https://example.invalid/source",
+                    "retrievedAt": "2026-09-01T00:00:00.000Z"
+                  }
+                ],
+                "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "verification": "unverified",
+                "createdAt": "2026-09-01T00:00:00.000Z",
+                "updatedAt": "2026-09-01T00:00:00.000Z",
+                "batchId": "batch_fixture"
+              }
+            }
+          ],
+          "addedCount": "1",
+          "enrichedCount": 1,
+          "skippedCount": 0
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/batches/0/addedCount"
+    }
+  },
+  {
+    "id": "record-tasks",
+    "schemaId": "https://nobodyworld.local/schemas/record-planner-template.v1.schema.json",
+    "input": {
+      "namespace": "fixture",
+      "templateId": "review",
+      "title": "Synthetic template",
+      "buckets": [
+        {
+          "id": "quality",
+          "title": "Quality"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "check",
+          "title": 3,
+          "dependsOn": []
+        }
+      ]
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/tasks/0/title"
+    }
+  },
+  {
+    "id": "record-points",
+    "schemaId": "https://nobodyworld.local/schemas/record-true-false-assessment-question.v1.schema.json",
+    "input": {
+      "packId": "fixture",
+      "questionId": "clarity",
+      "prompt": "The synthetic goal is clear.",
+      "primaryMeasureId": "clarity",
+      "truePoints": true,
+      "falsePoints": -2,
+      "contributionRationale": "A synthetic structural example."
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_type",
+      "path": "/truePoints"
+    }
+  },
+  {
+    "id": "many-errors",
+    "schemaId": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json",
+    "input": {
+      "field_0": {},
+      "field_1": {},
+      "field_2": {},
+      "field_3": {},
+      "field_4": {},
+      "field_5": {},
+      "field_6": {},
+      "field_7": {},
+      "field_8": {},
+      "field_9": {},
+      "field_10": {},
+      "field_11": {},
+      "field_12": {},
+      "field_13": {},
+      "field_14": {},
+      "field_15": {},
+      "field_16": {},
+      "field_17": {},
+      "field_18": {},
+      "field_19": {},
+      "field_20": {},
+      "field_21": {},
+      "field_22": {},
+      "field_23": {},
+      "field_24": {},
+      "field_25": {},
+      "field_26": {},
+      "field_27": {},
+      "field_28": {},
+      "field_29": {},
+      "field_30": {},
+      "field_31": {},
+      "field_32": {},
+      "field_33": {},
+      "field_34": {},
+      "field_35": {},
+      "field_36": {},
+      "field_37": {},
+      "field_38": {},
+      "field_39": {},
+      "field_40": {},
+      "field_41": {},
+      "field_42": {},
+      "field_43": {},
+      "field_44": {},
+      "field_45": {},
+      "field_46": {},
+      "field_47": {},
+      "field_48": {},
+      "field_49": {},
+      "field_50": {},
+      "field_51": {},
+      "field_52": {},
+      "field_53": {},
+      "field_54": {},
+      "field_55": {},
+      "field_56": {},
+      "field_57": {},
+      "field_58": {},
+      "field_59": {},
+      "field_60": {},
+      "field_61": {},
+      "field_62": {},
+      "field_63": {},
+      "field_64": {},
+      "field_65": {},
+      "field_66": {},
+      "field_67": {},
+      "field_68": {},
+      "field_69": {},
+      "field_70": {},
+      "field_71": {},
+      "field_72": {},
+      "field_73": {},
+      "field_74": {},
+      "field_75": {},
+      "field_76": {},
+      "field_77": {},
+      "field_78": {},
+      "field_79": {},
+      "field_80": {},
+      "field_81": {},
+      "field_82": {},
+      "field_83": {},
+      "field_84": {},
+      "field_85": {},
+      "field_86": {},
+      "field_87": {},
+      "field_88": {},
+      "field_89": {},
+      "field_90": {},
+      "field_91": {},
+      "field_92": {},
+      "field_93": {},
+      "field_94": {},
+      "field_95": {},
+      "field_96": {},
+      "field_97": {},
+      "field_98": {},
+      "field_99": {},
+      "field_100": {},
+      "field_101": {},
+      "field_102": {},
+      "field_103": {},
+      "field_104": {},
+      "field_105": {},
+      "field_106": {},
+      "field_107": {},
+      "field_108": {},
+      "field_109": {},
+      "field_110": {},
+      "field_111": {},
+      "field_112": {},
+      "field_113": {},
+      "field_114": {},
+      "field_115": {},
+      "field_116": {},
+      "field_117": {},
+      "field_118": {},
+      "field_119": {},
+      "field_120": {},
+      "field_121": {},
+      "field_122": {},
+      "field_123": {},
+      "field_124": {},
+      "field_125": {},
+      "field_126": {},
+      "field_127": {},
+      "field_128": {},
+      "field_129": {},
+      "field_130": {},
+      "field_131": {},
+      "field_132": {},
+      "field_133": {},
+      "field_134": {},
+      "field_135": {},
+      "field_136": {},
+      "field_137": {},
+      "field_138": {},
+      "field_139": {},
+      "field_140": {},
+      "field_141": {},
+      "field_142": {},
+      "field_143": {},
+      "field_144": {},
+      "field_145": {},
+      "field_146": {},
+      "field_147": {},
+      "field_148": {},
+      "field_149": {},
+      "field_150": {},
+      "field_151": {},
+      "field_152": {},
+      "field_153": {},
+      "field_154": {},
+      "field_155": {},
+      "field_156": {},
+      "field_157": {},
+      "field_158": {},
+      "field_159": {},
+      "field_160": {},
+      "field_161": {},
+      "field_162": {},
+      "field_163": {},
+      "field_164": {},
+      "field_165": {},
+      "field_166": {},
+      "field_167": {},
+      "field_168": {},
+      "field_169": {},
+      "field_170": {},
+      "field_171": {},
+      "field_172": {},
+      "field_173": {},
+      "field_174": {},
+      "field_175": {},
+      "field_176": {},
+      "field_177": {},
+      "field_178": {},
+      "field_179": {},
+      "field_180": {},
+      "field_181": {},
+      "field_182": {},
+      "field_183": {},
+      "field_184": {},
+      "field_185": {},
+      "field_186": {},
+      "field_187": {},
+      "field_188": {},
+      "field_189": {},
+      "field_190": {},
+      "field_191": {},
+      "field_192": {},
+      "field_193": {},
+      "field_194": {},
+      "field_195": {},
+      "field_196": {},
+      "field_197": {},
+      "field_198": {},
+      "field_199": {},
+      "field_200": {},
+      "field_201": {},
+      "field_202": {},
+      "field_203": {},
+      "field_204": {},
+      "field_205": {},
+      "field_206": {},
+      "field_207": {},
+      "field_208": {},
+      "field_209": {},
+      "field_210": {},
+      "field_211": {},
+      "field_212": {},
+      "field_213": {},
+      "field_214": {},
+      "field_215": {},
+      "field_216": {},
+      "field_217": {},
+      "field_218": {},
+      "field_219": {},
+      "field_220": {},
+      "field_221": {},
+      "field_222": {},
+      "field_223": {},
+      "field_224": {},
+      "field_225": {},
+      "field_226": {},
+      "field_227": {},
+      "field_228": {},
+      "field_229": {},
+      "field_230": {},
+      "field_231": {},
+      "field_232": {},
+      "field_233": {},
+      "field_234": {},
+      "field_235": {},
+      "field_236": {},
+      "field_237": {},
+      "field_238": {},
+      "field_239": {},
+      "field_240": {},
+      "field_241": {},
+      "field_242": {},
+      "field_243": {},
+      "field_244": {},
+      "field_245": {},
+      "field_246": {},
+      "field_247": {},
+      "field_248": {},
+      "field_249": {},
+      "field_250": {},
+      "field_251": {},
+      "field_252": {},
+      "field_253": {},
+      "field_254": {},
+      "field_255": {},
+      "field_256": {},
+      "field_257": {},
+      "field_258": {},
+      "field_259": {},
+      "field_260": {},
+      "field_261": {},
+      "field_262": {},
+      "field_263": {},
+      "field_264": {},
+      "field_265": {},
+      "field_266": {},
+      "field_267": {},
+      "field_268": {},
+      "field_269": {},
+      "field_270": {},
+      "field_271": {},
+      "field_272": {},
+      "field_273": {},
+      "field_274": {},
+      "field_275": {},
+      "field_276": {},
+      "field_277": {},
+      "field_278": {},
+      "field_279": {},
+      "field_280": {},
+      "field_281": {},
+      "field_282": {},
+      "field_283": {},
+      "field_284": {},
+      "field_285": {},
+      "field_286": {},
+      "field_287": {},
+      "field_288": {},
+      "field_289": {},
+      "field_290": {},
+      "field_291": {},
+      "field_292": {},
+      "field_293": {},
+      "field_294": {},
+      "field_295": {},
+      "field_296": {},
+      "field_297": {},
+      "field_298": {},
+      "field_299": {},
+      "field_300": {},
+      "field_301": {},
+      "field_302": {},
+      "field_303": {},
+      "field_304": {},
+      "field_305": {},
+      "field_306": {},
+      "field_307": {},
+      "field_308": {},
+      "field_309": {},
+      "field_310": {},
+      "field_311": {},
+      "field_312": {},
+      "field_313": {},
+      "field_314": {},
+      "field_315": {},
+      "field_316": {},
+      "field_317": {},
+      "field_318": {},
+      "field_319": {},
+      "field_320": {},
+      "field_321": {},
+      "field_322": {},
+      "field_323": {},
+      "field_324": {},
+      "field_325": {},
+      "field_326": {},
+      "field_327": {},
+      "field_328": {},
+      "field_329": {},
+      "field_330": {},
+      "field_331": {},
+      "field_332": {},
+      "field_333": {},
+      "field_334": {},
+      "field_335": {},
+      "field_336": {},
+      "field_337": {},
+      "field_338": {},
+      "field_339": {},
+      "field_340": {},
+      "field_341": {},
+      "field_342": {},
+      "field_343": {},
+      "field_344": {},
+      "field_345": {},
+      "field_346": {},
+      "field_347": {},
+      "field_348": {},
+      "field_349": {},
+      "field_350": {},
+      "field_351": {},
+      "field_352": {},
+      "field_353": {},
+      "field_354": {},
+      "field_355": {},
+      "field_356": {},
+      "field_357": {},
+      "field_358": {},
+      "field_359": {},
+      "field_360": {},
+      "field_361": {},
+      "field_362": {},
+      "field_363": {},
+      "field_364": {},
+      "field_365": {},
+      "field_366": {},
+      "field_367": {},
+      "field_368": {},
+      "field_369": {},
+      "field_370": {},
+      "field_371": {},
+      "field_372": {},
+      "field_373": {},
+      "field_374": {},
+      "field_375": {},
+      "field_376": {},
+      "field_377": {},
+      "field_378": {},
+      "field_379": {},
+      "field_380": {},
+      "field_381": {},
+      "field_382": {},
+      "field_383": {},
+      "field_384": {},
+      "field_385": {},
+      "field_386": {},
+      "field_387": {},
+      "field_388": {},
+      "field_389": {},
+      "field_390": {},
+      "field_391": {},
+      "field_392": {},
+      "field_393": {},
+      "field_394": {},
+      "field_395": {},
+      "field_396": {},
+      "field_397": {},
+      "field_398": {},
+      "field_399": {},
+      "field_400": {},
+      "field_401": {},
+      "field_402": {},
+      "field_403": {},
+      "field_404": {},
+      "field_405": {},
+      "field_406": {},
+      "field_407": {},
+      "field_408": {},
+      "field_409": {},
+      "field_410": {},
+      "field_411": {},
+      "field_412": {},
+      "field_413": {},
+      "field_414": {},
+      "field_415": {},
+      "field_416": {},
+      "field_417": {},
+      "field_418": {},
+      "field_419": {},
+      "field_420": {},
+      "field_421": {},
+      "field_422": {},
+      "field_423": {},
+      "field_424": {},
+      "field_425": {},
+      "field_426": {},
+      "field_427": {},
+      "field_428": {},
+      "field_429": {},
+      "field_430": {},
+      "field_431": {},
+      "field_432": {},
+      "field_433": {},
+      "field_434": {},
+      "field_435": {},
+      "field_436": {},
+      "field_437": {},
+      "field_438": {},
+      "field_439": {},
+      "field_440": {},
+      "field_441": {},
+      "field_442": {},
+      "field_443": {},
+      "field_444": {},
+      "field_445": {},
+      "field_446": {},
+      "field_447": {},
+      "field_448": {},
+      "field_449": {},
+      "field_450": {},
+      "field_451": {},
+      "field_452": {},
+      "field_453": {},
+      "field_454": {},
+      "field_455": {},
+      "field_456": {},
+      "field_457": {},
+      "field_458": {},
+      "field_459": {},
+      "field_460": {},
+      "field_461": {},
+      "field_462": {},
+      "field_463": {},
+      "field_464": {},
+      "field_465": {},
+      "field_466": {},
+      "field_467": {},
+      "field_468": {},
+      "field_469": {},
+      "field_470": {},
+      "field_471": {},
+      "field_472": {},
+      "field_473": {},
+      "field_474": {},
+      "field_475": {},
+      "field_476": {},
+      "field_477": {},
+      "field_478": {},
+      "field_479": {},
+      "field_480": {},
+      "field_481": {},
+      "field_482": {},
+      "field_483": {},
+      "field_484": {},
+      "field_485": {},
+      "field_486": {},
+      "field_487": {},
+      "field_488": {},
+      "field_489": {},
+      "field_490": {},
+      "field_491": {},
+      "field_492": {},
+      "field_493": {},
+      "field_494": {},
+      "field_495": {},
+      "field_496": {},
+      "field_497": {},
+      "field_498": {},
+      "field_499": {}
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind",
+      "maxErrors": 1
+    }
+  },
+  {
+    "id": "generation-brief-valid",
+    "schemaId": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-generation-brief",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "profileDigest": "4f0879de75c5a67c6755d183dfae59504291a4e145bfc0bcd5cf3bb863b47fa7",
+      "instructions": "Create an LLM Data Infusion Pack for profile prompt-vault-prompt@1.0.\n\nReturn ONLY valid JSON. The root object must use this exact envelope:\n{\n  \"kind\": \"nw.infusion-pack\",\n  \"schemaVersion\": \"1.0\",\n  \"target\": {\n    \"app\": \"app-prompt-vault\",\n    \"profile\": \"prompt-vault-prompt\",\n    \"profileVersion\": \"1.0\"\n  },\n  \"source\": {\n    \"kind\": \"llm\",\n    \"generator\": \"<model/provider name>\",\n    \"generatedAt\": \"<ISO-8601 timestamp>\",\n    \"verification\": \"unverified\"\n  },\n  \"records\": [\n    {\n      \"recordType\": \"prompt\",\n      \"operation\": \"add\",\n      \"data\": { ... },\n      \"evidence\": []\n    }\n  ]\n}\n\nGenerate no more than 50 records.\nTrust tier: creative.\nMinimum application usefulness threshold: 42/100.\n\nAccepted fields:\n- namespace (required): Logical owner or collection namespace.\n- slug (required): Stable machine-readable identity within the namespace.\n- title (required): Profile-defined field.\n- body (required): Reusable prompt text with placeholders rather than sensitive values.\n- category: Profile-defined field.\n- tags: Profile-defined field.\n- variables: Structured input variables used by the prompt.\n- outputSchema: Optional JSON Schema or schema identifier for generated output.\n- examples: Profile-defined field.\n- notes: Profile-defined field.\n- semanticVersion: Profile-defined field.\n\nIdentity fields:\n- namespace\n- slug\n\nForbidden fields:\n- apiKey\n- secret\n- password\n- accessToken\n- sessionToken\n\nRules:\n- Use placeholders such as {{project_name}} instead of real personal data or credentials.\n- Keep each prompt independently reusable and explain expected output when relevant.\n- Use a stable lowercase slug within the supplied namespace.\n- Do not include credentials, authentication tokens, private keys, email addresses, phone numbers, payment data, or user-specific records.\n- Do not claim that LLM confidence is source evidence.\n- Use null or omit a field instead of guessing.\n- Preserve source identifiers and dates when evidence is available.\n- Do not delete or replace existing records. Use add or enrich_missing_fields only.\n- Avoid the existing canonical identities below, except when genuinely enriching missing fields.\n\nExisting identity manifest:\n- browser-fixture::base\n\nValid data example:\n{\n  \"namespace\": \"data-infusion\",\n  \"slug\": \"generate-species-reference-pack\",\n  \"title\": \"Generate a Species Reference Infusion Pack\",\n  \"body\": \"Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.\",\n  \"category\": \"Data Infusion\",\n  \"tags\": [\n    \"schema\",\n    \"reference-data\"\n  ],\n  \"variables\": [\n    {\n      \"name\": \"region\",\n      \"required\": true,\n      \"description\": \"Target geographic region\"\n    }\n  ],\n  \"semanticVersion\": \"1.0.0\"\n}\n\nBefore returning JSON, check that every record has all required and identity fields, uses only accepted fields, and contains no duplicate identity within the pack.",
+      "exampleRecord": {
+        "namespace": "data-infusion",
+        "slug": "generate-species-reference-pack",
+        "title": "Generate a Species Reference Infusion Pack",
+        "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+        "category": "Data Infusion",
+        "tags": [
+          "schema",
+          "reference-data"
+        ],
+        "variables": [
+          {
+            "name": "region",
+            "required": true,
+            "description": "Target geographic region"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "existingStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base"
+      ],
+      "limits": {
+        "maxRecords": 50,
+        "manifestLimit": 200
+      },
+      "expectedOutput": "nw.infusion-pack@1.0",
+      "generationBriefDigest": "6c6a8380653cfd2f1fa350530b01e8fd3fab568e5962d7529a46c29dcf0dcbb6"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "generation-brief-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+    "input": {
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "profileDigest": "4f0879de75c5a67c6755d183dfae59504291a4e145bfc0bcd5cf3bb863b47fa7",
+      "instructions": "Create an LLM Data Infusion Pack for profile prompt-vault-prompt@1.0.\n\nReturn ONLY valid JSON. The root object must use this exact envelope:\n{\n  \"kind\": \"nw.infusion-pack\",\n  \"schemaVersion\": \"1.0\",\n  \"target\": {\n    \"app\": \"app-prompt-vault\",\n    \"profile\": \"prompt-vault-prompt\",\n    \"profileVersion\": \"1.0\"\n  },\n  \"source\": {\n    \"kind\": \"llm\",\n    \"generator\": \"<model/provider name>\",\n    \"generatedAt\": \"<ISO-8601 timestamp>\",\n    \"verification\": \"unverified\"\n  },\n  \"records\": [\n    {\n      \"recordType\": \"prompt\",\n      \"operation\": \"add\",\n      \"data\": { ... },\n      \"evidence\": []\n    }\n  ]\n}\n\nGenerate no more than 50 records.\nTrust tier: creative.\nMinimum application usefulness threshold: 42/100.\n\nAccepted fields:\n- namespace (required): Logical owner or collection namespace.\n- slug (required): Stable machine-readable identity within the namespace.\n- title (required): Profile-defined field.\n- body (required): Reusable prompt text with placeholders rather than sensitive values.\n- category: Profile-defined field.\n- tags: Profile-defined field.\n- variables: Structured input variables used by the prompt.\n- outputSchema: Optional JSON Schema or schema identifier for generated output.\n- examples: Profile-defined field.\n- notes: Profile-defined field.\n- semanticVersion: Profile-defined field.\n\nIdentity fields:\n- namespace\n- slug\n\nForbidden fields:\n- apiKey\n- secret\n- password\n- accessToken\n- sessionToken\n\nRules:\n- Use placeholders such as {{project_name}} instead of real personal data or credentials.\n- Keep each prompt independently reusable and explain expected output when relevant.\n- Use a stable lowercase slug within the supplied namespace.\n- Do not include credentials, authentication tokens, private keys, email addresses, phone numbers, payment data, or user-specific records.\n- Do not claim that LLM confidence is source evidence.\n- Use null or omit a field instead of guessing.\n- Preserve source identifiers and dates when evidence is available.\n- Do not delete or replace existing records. Use add or enrich_missing_fields only.\n- Avoid the existing canonical identities below, except when genuinely enriching missing fields.\n\nExisting identity manifest:\n- browser-fixture::base\n\nValid data example:\n{\n  \"namespace\": \"data-infusion\",\n  \"slug\": \"generate-species-reference-pack\",\n  \"title\": \"Generate a Species Reference Infusion Pack\",\n  \"body\": \"Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.\",\n  \"category\": \"Data Infusion\",\n  \"tags\": [\n    \"schema\",\n    \"reference-data\"\n  ],\n  \"variables\": [\n    {\n      \"name\": \"region\",\n      \"required\": true,\n      \"description\": \"Target geographic region\"\n    }\n  ],\n  \"semanticVersion\": \"1.0.0\"\n}\n\nBefore returning JSON, check that every record has all required and identity fields, uses only accepted fields, and contains no duplicate identity within the pack.",
+      "exampleRecord": {
+        "namespace": "data-infusion",
+        "slug": "generate-species-reference-pack",
+        "title": "Generate a Species Reference Infusion Pack",
+        "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+        "category": "Data Infusion",
+        "tags": [
+          "schema",
+          "reference-data"
+        ],
+        "variables": [
+          {
+            "name": "region",
+            "required": true,
+            "description": "Target geographic region"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "existingStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base"
+      ],
+      "limits": {
+        "maxRecords": 50,
+        "manifestLimit": 200
+      },
+      "expectedOutput": "nw.infusion-pack@1.0",
+      "generationBriefDigest": "6c6a8380653cfd2f1fa350530b01e8fd3fab568e5962d7529a46c29dcf0dcbb6"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind"
+    }
+  },
+  {
+    "id": "generation-brief-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-generation-brief",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "profileDigest": "4f0879de75c5a67c6755d183dfae59504291a4e145bfc0bcd5cf3bb863b47fa7",
+      "instructions": "Create an LLM Data Infusion Pack for profile prompt-vault-prompt@1.0.\n\nReturn ONLY valid JSON. The root object must use this exact envelope:\n{\n  \"kind\": \"nw.infusion-pack\",\n  \"schemaVersion\": \"1.0\",\n  \"target\": {\n    \"app\": \"app-prompt-vault\",\n    \"profile\": \"prompt-vault-prompt\",\n    \"profileVersion\": \"1.0\"\n  },\n  \"source\": {\n    \"kind\": \"llm\",\n    \"generator\": \"<model/provider name>\",\n    \"generatedAt\": \"<ISO-8601 timestamp>\",\n    \"verification\": \"unverified\"\n  },\n  \"records\": [\n    {\n      \"recordType\": \"prompt\",\n      \"operation\": \"add\",\n      \"data\": { ... },\n      \"evidence\": []\n    }\n  ]\n}\n\nGenerate no more than 50 records.\nTrust tier: creative.\nMinimum application usefulness threshold: 42/100.\n\nAccepted fields:\n- namespace (required): Logical owner or collection namespace.\n- slug (required): Stable machine-readable identity within the namespace.\n- title (required): Profile-defined field.\n- body (required): Reusable prompt text with placeholders rather than sensitive values.\n- category: Profile-defined field.\n- tags: Profile-defined field.\n- variables: Structured input variables used by the prompt.\n- outputSchema: Optional JSON Schema or schema identifier for generated output.\n- examples: Profile-defined field.\n- notes: Profile-defined field.\n- semanticVersion: Profile-defined field.\n\nIdentity fields:\n- namespace\n- slug\n\nForbidden fields:\n- apiKey\n- secret\n- password\n- accessToken\n- sessionToken\n\nRules:\n- Use placeholders such as {{project_name}} instead of real personal data or credentials.\n- Keep each prompt independently reusable and explain expected output when relevant.\n- Use a stable lowercase slug within the supplied namespace.\n- Do not include credentials, authentication tokens, private keys, email addresses, phone numbers, payment data, or user-specific records.\n- Do not claim that LLM confidence is source evidence.\n- Use null or omit a field instead of guessing.\n- Preserve source identifiers and dates when evidence is available.\n- Do not delete or replace existing records. Use add or enrich_missing_fields only.\n- Avoid the existing canonical identities below, except when genuinely enriching missing fields.\n\nExisting identity manifest:\n- browser-fixture::base\n\nValid data example:\n{\n  \"namespace\": \"data-infusion\",\n  \"slug\": \"generate-species-reference-pack\",\n  \"title\": \"Generate a Species Reference Infusion Pack\",\n  \"body\": \"Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.\",\n  \"category\": \"Data Infusion\",\n  \"tags\": [\n    \"schema\",\n    \"reference-data\"\n  ],\n  \"variables\": [\n    {\n      \"name\": \"region\",\n      \"required\": true,\n      \"description\": \"Target geographic region\"\n    }\n  ],\n  \"semanticVersion\": \"1.0.0\"\n}\n\nBefore returning JSON, check that every record has all required and identity fields, uses only accepted fields, and contains no duplicate identity within the pack.",
+      "exampleRecord": {
+        "namespace": "data-infusion",
+        "slug": "generate-species-reference-pack",
+        "title": "Generate a Species Reference Infusion Pack",
+        "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+        "category": "Data Infusion",
+        "tags": [
+          "schema",
+          "reference-data"
+        ],
+        "variables": [
+          {
+            "name": "region",
+            "required": true,
+            "description": "Target geographic region"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "existingStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base"
+      ],
+      "limits": {
+        "maxRecords": 50,
+        "manifestLimit": 200
+      },
+      "expectedOutput": "nw.infusion-pack@1.0",
+      "generationBriefDigest": "6c6a8380653cfd2f1fa350530b01e8fd3fab568e5962d7529a46c29dcf0dcbb6",
+      "unexpected": "synthetic"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "review-session-valid",
+    "schemaId": "https://nobodyworld.local/schemas/review-session.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-review-session",
+      "schemaVersion": "1.0",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "createdAt": "2026-09-29T21:23:17.771Z",
+      "updatedAt": "2026-09-29T21:23:17.771Z",
+      "sessionRevision": 2,
+      "state": "active"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "review-session-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/review-session.v1.schema.json",
+    "input": {
+      "schemaVersion": "1.0",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "createdAt": "2026-09-29T21:23:17.771Z",
+      "updatedAt": "2026-09-29T21:23:17.771Z",
+      "sessionRevision": 2,
+      "state": "active"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind"
+    }
+  },
+  {
+    "id": "review-session-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/review-session.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-review-session",
+      "schemaVersion": "1.0",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "createdAt": "2026-09-29T21:23:17.771Z",
+      "updatedAt": "2026-09-29T21:23:17.771Z",
+      "sessionRevision": 2,
+      "state": "active",
+      "unexpected": "synthetic"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "reviewed-handoff-valid",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-reviewed-handoff",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "enrich_missing_fields",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "reviewed-handoff-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "enrich_missing_fields",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/kind"
+    }
+  },
+  {
+    "id": "reviewed-handoff-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-reviewed-handoff",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "enrich_missing_fields",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41",
+      "unexpected": "synthetic"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  },
+  {
+    "id": "generation-brief-manifest-duplicate",
+    "schemaId": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-generation-brief",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "profileDigest": "4f0879de75c5a67c6755d183dfae59504291a4e145bfc0bcd5cf3bb863b47fa7",
+      "instructions": "Create an LLM Data Infusion Pack for profile prompt-vault-prompt@1.0.\n\nReturn ONLY valid JSON. The root object must use this exact envelope:\n{\n  \"kind\": \"nw.infusion-pack\",\n  \"schemaVersion\": \"1.0\",\n  \"target\": {\n    \"app\": \"app-prompt-vault\",\n    \"profile\": \"prompt-vault-prompt\",\n    \"profileVersion\": \"1.0\"\n  },\n  \"source\": {\n    \"kind\": \"llm\",\n    \"generator\": \"<model/provider name>\",\n    \"generatedAt\": \"<ISO-8601 timestamp>\",\n    \"verification\": \"unverified\"\n  },\n  \"records\": [\n    {\n      \"recordType\": \"prompt\",\n      \"operation\": \"add\",\n      \"data\": { ... },\n      \"evidence\": []\n    }\n  ]\n}\n\nGenerate no more than 50 records.\nTrust tier: creative.\nMinimum application usefulness threshold: 42/100.\n\nAccepted fields:\n- namespace (required): Logical owner or collection namespace.\n- slug (required): Stable machine-readable identity within the namespace.\n- title (required): Profile-defined field.\n- body (required): Reusable prompt text with placeholders rather than sensitive values.\n- category: Profile-defined field.\n- tags: Profile-defined field.\n- variables: Structured input variables used by the prompt.\n- outputSchema: Optional JSON Schema or schema identifier for generated output.\n- examples: Profile-defined field.\n- notes: Profile-defined field.\n- semanticVersion: Profile-defined field.\n\nIdentity fields:\n- namespace\n- slug\n\nForbidden fields:\n- apiKey\n- secret\n- password\n- accessToken\n- sessionToken\n\nRules:\n- Use placeholders such as {{project_name}} instead of real personal data or credentials.\n- Keep each prompt independently reusable and explain expected output when relevant.\n- Use a stable lowercase slug within the supplied namespace.\n- Do not include credentials, authentication tokens, private keys, email addresses, phone numbers, payment data, or user-specific records.\n- Do not claim that LLM confidence is source evidence.\n- Use null or omit a field instead of guessing.\n- Preserve source identifiers and dates when evidence is available.\n- Do not delete or replace existing records. Use add or enrich_missing_fields only.\n- Avoid the existing canonical identities below, except when genuinely enriching missing fields.\n\nExisting identity manifest:\n- browser-fixture::base\n\nValid data example:\n{\n  \"namespace\": \"data-infusion\",\n  \"slug\": \"generate-species-reference-pack\",\n  \"title\": \"Generate a Species Reference Infusion Pack\",\n  \"body\": \"Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.\",\n  \"category\": \"Data Infusion\",\n  \"tags\": [\n    \"schema\",\n    \"reference-data\"\n  ],\n  \"variables\": [\n    {\n      \"name\": \"region\",\n      \"required\": true,\n      \"description\": \"Target geographic region\"\n    }\n  ],\n  \"semanticVersion\": \"1.0.0\"\n}\n\nBefore returning JSON, check that every record has all required and identity fields, uses only accepted fields, and contains no duplicate identity within the pack.",
+      "exampleRecord": {
+        "namespace": "data-infusion",
+        "slug": "generate-species-reference-pack",
+        "title": "Generate a Species Reference Infusion Pack",
+        "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+        "category": "Data Infusion",
+        "tags": [
+          "schema",
+          "reference-data"
+        ],
+        "variables": [
+          {
+            "name": "region",
+            "required": true,
+            "description": "Target geographic region"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "existingStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::base"
+      ],
+      "limits": {
+        "maxRecords": 50,
+        "manifestLimit": 200
+      },
+      "expectedOutput": "nw.infusion-pack@1.0",
+      "generationBriefDigest": "6c6a8380653cfd2f1fa350530b01e8fd3fab568e5962d7529a46c29dcf0dcbb6"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_uniqueItems",
+      "path": "/existingStudioIdentityKeys"
+    }
+  },
+  {
+    "id": "generation-brief-limit",
+    "schemaId": "https://nobodyworld.local/schemas/generation-brief.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-generation-brief",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "profileDigest": "4f0879de75c5a67c6755d183dfae59504291a4e145bfc0bcd5cf3bb863b47fa7",
+      "instructions": "Create an LLM Data Infusion Pack for profile prompt-vault-prompt@1.0.\n\nReturn ONLY valid JSON. The root object must use this exact envelope:\n{\n  \"kind\": \"nw.infusion-pack\",\n  \"schemaVersion\": \"1.0\",\n  \"target\": {\n    \"app\": \"app-prompt-vault\",\n    \"profile\": \"prompt-vault-prompt\",\n    \"profileVersion\": \"1.0\"\n  },\n  \"source\": {\n    \"kind\": \"llm\",\n    \"generator\": \"<model/provider name>\",\n    \"generatedAt\": \"<ISO-8601 timestamp>\",\n    \"verification\": \"unverified\"\n  },\n  \"records\": [\n    {\n      \"recordType\": \"prompt\",\n      \"operation\": \"add\",\n      \"data\": { ... },\n      \"evidence\": []\n    }\n  ]\n}\n\nGenerate no more than 50 records.\nTrust tier: creative.\nMinimum application usefulness threshold: 42/100.\n\nAccepted fields:\n- namespace (required): Logical owner or collection namespace.\n- slug (required): Stable machine-readable identity within the namespace.\n- title (required): Profile-defined field.\n- body (required): Reusable prompt text with placeholders rather than sensitive values.\n- category: Profile-defined field.\n- tags: Profile-defined field.\n- variables: Structured input variables used by the prompt.\n- outputSchema: Optional JSON Schema or schema identifier for generated output.\n- examples: Profile-defined field.\n- notes: Profile-defined field.\n- semanticVersion: Profile-defined field.\n\nIdentity fields:\n- namespace\n- slug\n\nForbidden fields:\n- apiKey\n- secret\n- password\n- accessToken\n- sessionToken\n\nRules:\n- Use placeholders such as {{project_name}} instead of real personal data or credentials.\n- Keep each prompt independently reusable and explain expected output when relevant.\n- Use a stable lowercase slug within the supplied namespace.\n- Do not include credentials, authentication tokens, private keys, email addresses, phone numbers, payment data, or user-specific records.\n- Do not claim that LLM confidence is source evidence.\n- Use null or omit a field instead of guessing.\n- Preserve source identifiers and dates when evidence is available.\n- Do not delete or replace existing records. Use add or enrich_missing_fields only.\n- Avoid the existing canonical identities below, except when genuinely enriching missing fields.\n\nExisting identity manifest:\n- browser-fixture::base\n\nValid data example:\n{\n  \"namespace\": \"data-infusion\",\n  \"slug\": \"generate-species-reference-pack\",\n  \"title\": \"Generate a Species Reference Infusion Pack\",\n  \"body\": \"Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.\",\n  \"category\": \"Data Infusion\",\n  \"tags\": [\n    \"schema\",\n    \"reference-data\"\n  ],\n  \"variables\": [\n    {\n      \"name\": \"region\",\n      \"required\": true,\n      \"description\": \"Target geographic region\"\n    }\n  ],\n  \"semanticVersion\": \"1.0.0\"\n}\n\nBefore returning JSON, check that every record has all required and identity fields, uses only accepted fields, and contains no duplicate identity within the pack.",
+      "exampleRecord": {
+        "namespace": "data-infusion",
+        "slug": "generate-species-reference-pack",
+        "title": "Generate a Species Reference Infusion Pack",
+        "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+        "category": "Data Infusion",
+        "tags": [
+          "schema",
+          "reference-data"
+        ],
+        "variables": [
+          {
+            "name": "region",
+            "required": true,
+            "description": "Target geographic region"
+          }
+        ],
+        "semanticVersion": "1.0.0"
+      },
+      "existingStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base"
+      ],
+      "limits": {
+        "maxRecords": 10001,
+        "manifestLimit": 200
+      },
+      "expectedOutput": "nw.infusion-pack@1.0",
+      "generationBriefDigest": "6c6a8380653cfd2f1fa350530b01e8fd3fab568e5962d7529a46c29dcf0dcbb6"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_maximum",
+      "path": "/limits/maxRecords"
+    }
+  },
+  {
+    "id": "review-session-selection-duplicate",
+    "schemaId": "https://nobodyworld.local/schemas/review-session.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-review-session",
+      "schemaVersion": "1.0",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_1_24b69652704e"
+      ],
+      "createdAt": "2026-09-29T21:23:17.771Z",
+      "updatedAt": "2026-09-29T21:23:17.771Z",
+      "sessionRevision": 2,
+      "state": "active"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_uniqueItems",
+      "path": "/selectedCandidateIds"
+    }
+  },
+  {
+    "id": "review-session-applied-valid",
+    "schemaId": "https://nobodyworld.local/schemas/review-session.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-review-session",
+      "schemaVersion": "1.0",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "profileId": "prompt-vault-prompt",
+      "profileVersion": "1.0",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "createdAt": "2026-09-29T21:23:17.771Z",
+      "updatedAt": "2026-09-29T21:23:17.771Z",
+      "sessionRevision": 2,
+      "state": "applied",
+      "appliedReceiptId": "synthetic-receipt"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "reviewed-handoff-selection-duplicate",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-reviewed-handoff",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_1_24b69652704e"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "enrich_missing_fields",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_uniqueItems",
+      "path": "/selectedCandidateIds"
+    }
+  },
+  {
+    "id": "reviewed-handoff-unresolved-operation",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-reviewed-handoff",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "auto",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_enum",
+      "path": "/selectedPack/records/0/operation"
+    }
+  },
+  {
+    "id": "reviewed-handoff-forbidden-target-state",
+    "schemaId": "https://nobodyworld.local/schemas/reviewed-handoff.v1.schema.json",
+    "input": {
+      "kind": "nw.infusion-reviewed-handoff",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "recordType": "prompt",
+      "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+      "adapter": {
+        "targetApp": "app-prompt-vault",
+        "identityMapping": "adapter-owned",
+        "targetIdAssignment": "target-owned",
+        "contractVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "verification": "official"
+      },
+      "previewId": "preview_c883a30f-4ee6-40de-bc69-28f51bc45a7e",
+      "previewDigest": "75ca6d14ece4845a5503a33f1fa2edbb2f95eb92ae83c14a224983660bf1366a",
+      "studioWorkspaceRevision": 3,
+      "sessionRevision": 2,
+      "reviewedAt": "2026-09-29T21:23:17.771Z",
+      "selectedCandidateIds": [
+        "candidate_1_24b69652704e",
+        "candidate_2_eac4631b57ac"
+      ],
+      "selectedStudioIdentityKeys": [
+        "prompt-vault-prompt::browser-fixture::base",
+        "prompt-vault-prompt::browser-fixture::ocean"
+      ],
+      "selectedFingerprints": [
+        "24b69652704ea98c7cb1d733b9dba1325cda863ef74a613860323ae4e713d48b",
+        "eac4631b57acf6975de1f2643a46006f4bab9cdf270f5ec7ee37629052e56e63"
+      ],
+      "selectedPack": {
+        "kind": "nw.infusion-pack",
+        "schemaVersion": "1.0",
+        "target": {
+          "app": "app-prompt-vault",
+          "profile": "prompt-vault-prompt",
+          "profileVersion": "1.0"
+        },
+        "source": {
+          "kind": "manual",
+          "verification": "official"
+        },
+        "records": [
+          {
+            "recordType": "prompt",
+            "operation": "enrich_missing_fields",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "category": "Missing reviewed field",
+              "namespace": "browser-fixture",
+              "slug": "base",
+              "title": "Compiler packet checklist"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          },
+          {
+            "recordType": "prompt",
+            "operation": "add",
+            "data": {
+              "body": "Describe the reusable reference workflow with explicit inputs and a clear expected result.",
+              "namespace": "browser-fixture",
+              "slug": "ocean",
+              "title": "Ocean atlas navigation"
+            },
+            "evidence": [
+              {
+                "provider": "Synthetic fixture",
+                "url": "https://example.invalid/inert-source",
+                "retrievedAt": "2026-08-01T12:30:00.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      "handoffDigest": "bbc538e1da9639fb7d0f088219c79474082d696e37172670d0b5947995cbba41",
+      "targetRevision": "synthetic-unauthorized"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/targetRevision"
+    }
+  },
+  {
+    "id": "workspace-backup-v2-valid",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v2.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "2.0",
+      "exportedAt": "2026-10-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 0,
+        "createdAt": "2026-10-01T00:00:00.000Z",
+        "updatedAt": "2026-10-01T00:00:00.000Z",
+        "seeded": false
+      },
+      "catalog": [],
+      "batches": [],
+      "previews": [],
+      "receipts": [],
+      "reviewSessions": [],
+      "manifest": {
+        "application": "data-ingestion-studio",
+        "applicationVersion": "0.1.0",
+        "sourceRevision": 0,
+        "profiles": [],
+        "members": {
+          "meta": {
+            "count": 1,
+            "bytes": 125,
+            "sha256": "f36299a23a2d5e84aa4e7502bb5772517877c759c4e72d6244afda97d625dd09"
+          },
+          "catalog": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "batches": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "previews": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reviewSessions": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "undefinedPaths": [],
+        "workspaceDigest": "fcde9e153b9b8df201ee08b16682565e944d5d7ee44c3b4e5822a31780254c60"
+      }
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "workspace-backup-v2-missing-required",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v2.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "2.0",
+      "exportedAt": "2026-10-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 0,
+        "createdAt": "2026-10-01T00:00:00.000Z",
+        "updatedAt": "2026-10-01T00:00:00.000Z",
+        "seeded": false
+      },
+      "catalog": [],
+      "batches": [],
+      "previews": [],
+      "receipts": [],
+      "reviewSessions": []
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_required",
+      "path": "/manifest"
+    }
+  },
+  {
+    "id": "workspace-backup-v2-unknown-field",
+    "schemaId": "https://nobodyworld.local/schemas/workspace-backup.v2.schema.json",
+    "input": {
+      "kind": "nw.infusion-workspace-backup",
+      "schemaVersion": "2.0",
+      "exportedAt": "2026-10-01T00:00:00.000Z",
+      "meta": {
+        "key": "workspace",
+        "revision": 0,
+        "createdAt": "2026-10-01T00:00:00.000Z",
+        "updatedAt": "2026-10-01T00:00:00.000Z",
+        "seeded": false
+      },
+      "catalog": [],
+      "batches": [],
+      "previews": [],
+      "receipts": [],
+      "reviewSessions": [],
+      "manifest": {
+        "application": "data-ingestion-studio",
+        "applicationVersion": "0.1.0",
+        "sourceRevision": 0,
+        "profiles": [],
+        "members": {
+          "meta": {
+            "count": 1,
+            "bytes": 125,
+            "sha256": "f36299a23a2d5e84aa4e7502bb5772517877c759c4e72d6244afda97d625dd09"
+          },
+          "catalog": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "batches": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "previews": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "receipts": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "reviewSessions": {
+            "count": 0,
+            "bytes": 2,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        },
+        "undefinedPaths": [],
+        "workspaceDigest": "fcde9e153b9b8df201ee08b16682565e944d5d7ee44c3b4e5822a31780254c60"
+      },
+      "unexpected": "synthetic-only"
+    },
+    "expected": {
+      "valid": false,
+      "code": "schema_additionalProperties",
+      "path": "/unexpected"
+    }
+  }
+]

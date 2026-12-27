@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101725" />
+  <link rel="icon" href="data:," />
+  <title>Infusion Studio — Standalone</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">⇄</div><div><strong>Infusion Studio</strong><span>zero-install local build</span></div></div>
+      <nav>
+        <button class="active" data-page="import"><span>⇩</span>Import workspace</button>
+        <button data-page="catalog"><span>▤</span>Catalog</button>
+        <button data-page="profiles"><span>◇</span>Profiles</button>
+        <button data-page="batches"><span>↶</span>Batch history</button>
+        <button data-page="settings"><span>⚙</span>Backup & settings</button>
+      </nav>
+      <div class="sidebar-meta"><i></i><div><strong>Browser-local</strong><span id="side-revision">Revision 0</span></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar"><div><h1 id="page-title">Import workspace</h1><p id="page-description">Turn LLM output into reviewable candidate data before anything is stored.</p></div><div class="facts"><div><strong id="fact-records">0</strong><span>records</span></div><div><strong id="fact-batches">0</strong><span>batches</span></div><div><strong id="fact-revision">r0</strong><span>revision</span></div></div></header>
+      <div id="message-area"></div>
+
+      <section class="page active" id="page-import">
+        <div class="control-band">
+          <div class="profile-block"><label>Target profile</label><div class="profile-row"><select id="profile-select"></select><span id="trust-badge" class="pill"></span></div><p id="profile-description"></p></div>
+          <div class="button-row"><button class="secondary" id="copy-prompt">Copy LLM request</button><button class="secondary" id="load-sample">Load demo pack</button><label class="secondary file-button">Upload<input id="payload-file" type="file" accept=".json,.jsonl,.csv,.txt" /></label></div>
+        </div>
+
+        <div class="editor-panel">
+          <div class="panel-heading"><div><h2>Candidate payload</h2><p>JSON, JSONL, or CSV. Preview never mutates the catalog.</p></div><select id="format-select"><option value="auto">Auto detect</option><option value="json">JSON</option><option value="jsonl">JSONL</option><option value="csv">CSV</option></select></div>
+          <textarea id="payload" spellcheck="false" placeholder="Paste an nw.infusion-pack.v1 payload or raw record array here…"></textarea>
+          <div class="editor-footer"><span>✓ Credentials and personal data are rejected before apply.</span><button class="primary" id="preview-button">▶ Build preview</button></div>
+        </div>
+
+        <div id="empty-preview" class="empty-state"><div>▱</div><h2>No preview yet</h2><p>Load a demonstration pack or paste LLM output. The engine will normalize records, resolve identities, detect duplicates, score usefulness, and expose conflicts.</p></div>
+
+        <div id="preview-area" class="hidden">
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="review-toolbar"><div class="search"><span>⌕</span><input id="candidate-search" placeholder="Search candidates" /></div><select id="status-filter"><option value="all">All decisions</option><option value="new">New</option><option value="enrich_existing">Enrichment</option><option value="exact_duplicate">Exact duplicate</option><option value="probable_duplicate">Probable duplicate</option><option value="conflict">Conflict</option><option value="invalid">Invalid</option><option value="low_value">Low value</option></select><label><input id="select-all" type="checkbox" /> Select applicable</label></div>
+          <div class="review-layout"><div class="table-panel"><table><thead><tr><th></th><th>Decision</th><th>Candidate</th><th>Usefulness</th><th>Issues</th></tr></thead><tbody id="candidate-body"></tbody></table><div id="candidate-empty" class="table-empty hidden">No candidates match this filter.</div></div><aside class="inspector" id="candidate-inspector"></aside></div>
+          <div class="apply-bar"><div><strong id="selected-count">0 selected</strong><span>Only new records and conflict-free missing-field enrichments are applicable.</span></div><button class="primary" id="apply-button">✓ Apply reviewed records</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-catalog">
+        <div class="catalog-toolbar"><div class="search wide"><span>⌕</span><input id="catalog-search" placeholder="Search local catalog" /></div><select id="catalog-profile"><option value="all">All profiles</option></select><button class="secondary" id="export-catalog">Export view</button></div>
+        <div class="review-layout catalog-layout"><div class="table-panel"><div class="section-heading"><div><h2>Catalog records</h2><p id="catalog-count"></p></div><span class="local-mark">✓ localStorage</span></div><table><thead><tr><th>Name</th><th>Profile</th><th>Verification</th><th>Updated</th></tr></thead><tbody id="catalog-body"></tbody></table><div id="catalog-empty" class="table-empty hidden">No records match this filter.</div></div><aside class="inspector" id="catalog-inspector"></aside></div>
+      </section>
+
+      <section class="page" id="page-profiles">
+        <div class="profile-layout"><aside class="profile-list"><div class="section-heading"><div><h2>Built-in profiles</h2><p>App-owned schema contracts</p></div></div><div id="profile-list"></div></aside><div class="profile-detail" id="profile-detail"></div></div>
+      </section>
+
+      <section class="page" id="page-batches">
+        <div class="review-layout"><div class="table-panel"><div class="section-heading"><div><h2>Applied batches</h2><p>Audit evidence and guarded inverse operations</p></div></div><div id="batch-list" class="batch-list"></div><div id="batch-empty" class="table-empty hidden">No batches have been applied.</div></div><aside class="inspector" id="batch-inspector"></aside></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="storage-card"><div>▣</div><section><span>Browser-local workspace</span><h2 id="storage-title"></h2><p id="storage-copy"></p></section></div>
+        <div class="settings-grid"><article><h2>Portable backup</h2><p>Export the catalog, batches, fingerprints, evidence, and workspace revision.</p><div class="button-row"><button class="primary" id="export-backup">Export workspace</button><label class="secondary file-button">Restore backup<input id="backup-file" type="file" accept=".json" /></label></div></article><article><h2>Privacy boundary</h2><p>Generic infusion is for reusable, non-user-specific content.</p><ul><li><strong>Allowed</strong> catalogs, prompts, definitions, templates, presets, ontologies.</li><li><strong>Rejected</strong> credentials, personal emails, SSNs, payment data.</li><li><strong>Separate</strong> user history, accounting postings, private observations.</li></ul></article><article class="danger"><h2>Reset local workspace</h2><p>Export a backup first when this workspace contains anything you care about.</p><div class="button-row"><button class="danger-outline" id="reset-demo">Reset with demo data</button><button class="danger-button" id="reset-empty">Reset to empty</button></div></article></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+[
+  {
+    "id": "ordered-repetition",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "examples": [
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "examples": [
+          "B",
+          "A",
+          "B"
+        ]
+      },
+      "canonicalJson": "{\"examples\":[\"B\",\"A\",\"B\"],\"namespace\":\"fixture\",\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "82d4ddd673d220de85bd710d1db810a909390cc355330564c4ffa29dc1b7ce03"
+    }
+  },
+  {
+    "id": "ordered-objects",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "examples": [
+        {
+          "z": 2,
+          "a": 1
+        },
+        {
+          "a": 1,
+          "z": 2
+        }
+      ]
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "examples": [
+          {
+            "a": 1,
+            "z": 2
+          },
+          {
+            "a": 1,
+            "z": 2
+          }
+        ]
+      },
+      "canonicalJson": "{\"examples\":[{\"a\":1,\"z\":2},{\"a\":1,\"z\":2}],\"namespace\":\"fixture\",\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "a9953eb04a90d8238cdbc499d1fa89caba8073311eafa841fded99925d28daa6"
+    }
+  },
+  {
+    "id": "set-tags",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "tags": [
+        "z",
+        "A",
+        "z",
+        "é",
+        "a"
+      ]
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "tags": [
+          "A",
+          "a",
+          "z",
+          "é"
+        ]
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"slug\":\"review\",\"tags\":[\"A\",\"a\",\"z\",\"é\"]}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "0ba42ef890243dedd895d1be67d227ace4c98424a3e778cff63a85a9598620e5"
+    }
+  },
+  {
+    "id": "nested-ordered",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "matrix": [
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "matrix": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"matrix\":[[2,1,2],[2,1,2]]},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "31cbe96fd32bd85c56a6c862c0816c8fb6ad5a4530c5b4ee6bbd5ea25fc67db2"
+    }
+  },
+  {
+    "id": "nested-exact-set-path",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "groups": [
+          {
+            "tags": [
+              "b",
+              "a",
+              "b"
+            ]
+          },
+          {
+            "tags": [
+              "b",
+              "a",
+              "b"
+            ]
+          }
+        ]
+      }
+    },
+    "unorderedPaths": [
+      "outputSchema.groups[0].tags"
+    ],
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "groups": [
+            {
+              "tags": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "tags": [
+                "b",
+                "a",
+                "b"
+              ]
+            }
+          ]
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"groups\":[{\"tags\":[\"a\",\"b\"]},{\"tags\":[\"b\",\"a\",\"b\"]}]},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "c7aa925bcca3cbf5d822fe1b004dfa6efb1afcedd8c118fe38c9a2fad758e79f"
+    }
+  },
+  {
+    "id": "nested-set-objects",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "members": [
+          {
+            "z": 2,
+            "a": 1
+          },
+          {
+            "a": 1,
+            "z": 2
+          },
+          {
+            "a": 0
+          }
+        ]
+      }
+    },
+    "unorderedPaths": [
+      "outputSchema.members"
+    ],
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "members": [
+            {
+              "a": 0
+            },
+            {
+              "a": 1,
+              "z": 2
+            }
+          ]
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"members\":[{\"a\":0},{\"a\":1,\"z\":2}]},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "44946238124f489bf3b31a69a5e8fc3ebecccda5932b005e70ce772da1d4c06d"
+    }
+  },
+  {
+    "id": "multiline-crlf",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "body": "  First  line\r\n\r\n    step()\r\n"
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "body": "  First  line\n\n    step()\n"
+      },
+      "canonicalJson": "{\"body\":\"  First  line\\n\\n    step()\\n\",\"namespace\":\"fixture\",\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "f5e2e0841e99cf5d1b547a51688df8853c85745978119f3534095559ce6db333"
+    }
+  },
+  {
+    "id": "single-line-nfkc",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "  ｆｉｘｔｕｒｅ  ",
+      "slug": "review",
+      "title": "  A   title  "
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "title": "A title"
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"slug\":\"review\",\"title\":\"A title\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "388f017adfe89e58e8c4be1b1a3be42e3c5dadddc379305ec52a0a10b75269ea"
+    }
+  },
+  {
+    "id": "stable-key-order",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "slug": "review",
+      "namespace": "fixture",
+      "outputSchema": {
+        "z": 1,
+        "a": {
+          "y": 2,
+          "b": 3
+        }
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "a": {
+            "b": 3,
+            "y": 2
+          },
+          "z": 1
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"a\":{\"b\":3,\"y\":2},\"z\":1},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "bf98acf97c9056627a406a8791bd7c3e0486888375d5a24733ca39f3908850bc"
+    }
+  },
+  {
+    "id": "number-rendering",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "zero": 0,
+        "whole": 1,
+        "small": 1e-7,
+        "threshold": 0.000001,
+        "big": 1e+21
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "zero": 0,
+          "whole": 1,
+          "small": 1e-7,
+          "threshold": 0.000001,
+          "big": 1e+21
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"big\":1e+21,\"small\":1e-7,\"threshold\":0.000001,\"whole\":1,\"zero\":0},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "7d5960eb2254d2054f9c7e00bb08ba169adebacd843f9a523545fbe28b0bab7f"
+    }
+  },
+  {
+    "id": "unicode-key-order",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "": "bmp",
+        "😀": "astral"
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "😀": "astral",
+          "": "bmp"
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"😀\":\"astral\",\"\":\"bmp\"},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "75af4f24f4ef6e155482ea7197777ce1697105867407185a150f2e61aad5b6ae"
+    }
+  },
+  {
+    "id": "inert-schema-like-data",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "$ref": "https://example.invalid/never-fetch",
+        "default": "<script>throw 'inert'</script>"
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "$ref": "https://example.invalid/never-fetch",
+          "default": "<script>throw 'inert'</script>"
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"$ref\":\"https://example.invalid/never-fetch\",\"default\":\"<script>throw 'inert'</script>\"},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "d57fc3648294e00c6f97422857956a99f6f1514d9cfcd51ae39550806c1d5f07"
+    }
+  },
+  {
+    "id": "null-booleans",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "fixture",
+      "slug": "review",
+      "outputSchema": {
+        "missing": null,
+        "yes": true,
+        "no": false
+      }
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "fixture",
+        "slug": "review",
+        "outputSchema": {
+          "missing": null,
+          "yes": true,
+          "no": false
+        }
+      },
+      "canonicalJson": "{\"namespace\":\"fixture\",\"outputSchema\":{\"missing\":null,\"no\":false,\"yes\":true},\"slug\":\"review\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "1ecf8cd9d4527852553237780c116c43c8541eae1e3969691fe642f55fad72e0"
+    }
+  },
+  {
+    "id": "identity-case",
+    "profileId": "prompt-vault-prompt",
+    "input": {
+      "namespace": "FIXTURE",
+      "slug": "Review!!"
+    },
+    "expected": {
+      "canonical": {
+        "namespace": "FIXTURE",
+        "slug": "Review!!"
+      },
+      "canonicalJson": "{\"namespace\":\"FIXTURE\",\"slug\":\"Review!!\"}",
+      "identityKey": "prompt-vault-prompt::fixture::review",
+      "fingerprint": "e2fb91d8cd9d40dcb79237288007fd864cd52512b3fd7b9ce42559ada3f263fd"
+    }
+  }
+]

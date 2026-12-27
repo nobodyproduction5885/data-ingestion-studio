@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/target-adapter/catalog-manifest-page.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "adapterId",
+    "adapterVersion",
+    "targetApp",
+    "profileId",
+    "profileVersion",
+    "targetRevision",
+    "items",
+    "nextCursor"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0"
+    },
+    "adapterId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "adapterVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "targetApp": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "profileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "profileVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "targetRevision": {
+      "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "targetRecordId",
+          "studioIdentityKey",
+          "fingerprint",
+          "verification",
+          "targetVersionToken"
+        ],
+        "properties": {
+          "targetRecordId": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "studioIdentityKey": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/identity"
+          },
+          "fingerprint": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/digest"
+          },
+          "verification": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/verification"
+          },
+          "targetVersionToken": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/token"
+          },
+          "targetIdentity": {
+            "$ref": "https://nobodyworld.local/schemas/target-adapter/target-capabilities.v1.schema.json#/$defs/targetIdentity"
+          }
+        }
+      }
+    },
+    "nextCursor": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

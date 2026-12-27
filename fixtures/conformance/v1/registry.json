@@ -1,0 +1,31 @@
+[
+  {
+    "id": "remote-ref",
+    "input": {
+      "$id": "urn:fixture",
+      "$ref": "https://example.invalid/remote.schema.json"
+    },
+    "expected": {
+      "code": "schema_reference_unregistered"
+    }
+  },
+  {
+    "id": "unregistered-local-ref",
+    "input": {
+      "$id": "urn:fixture",
+      "$ref": "https://nobodyworld.local/schemas/missing.v1.schema.json"
+    },
+    "expected": {
+      "code": "schema_reference_unregistered"
+    }
+  },
+  {
+    "id": "unregistered-schema-id",
+    "schemaId": "https://example.invalid/unknown",
+    "input": {},
+    "expected": {
+      "code": "schema_unregistered",
+      "path": ""
+    }
+  }
+]

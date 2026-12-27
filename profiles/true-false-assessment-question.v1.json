@@ -1,0 +1,93 @@
+{
+  "id": "true-false-assessment-question",
+  "version": "1.0",
+  "name": "True/False Assessment Definitions",
+  "app": "app-true-false-processor",
+  "recordType": "assessment-question",
+  "description": "Definition-only assessment questions and scoring rationale; never personal answers or history.",
+  "trustTier": "reference",
+  "identityFields": [
+    "packId",
+    "questionId"
+  ],
+  "aliasFields": [
+    "prompt"
+  ],
+  "displayField": "prompt",
+  "requiredFields": [
+    "packId",
+    "questionId",
+    "prompt",
+    "primaryMeasureId",
+    "truePoints",
+    "falsePoints",
+    "contributionRationale"
+  ],
+  "allowedFields": [
+    "packId",
+    "packVersion",
+    "questionId",
+    "prompt",
+    "description",
+    "primaryMeasureId",
+    "secondaryMeasureIds",
+    "truePoints",
+    "falsePoints",
+    "contributionRationale",
+    "trueExplanation",
+    "falseExplanation",
+    "tags",
+    "temporalClass",
+    "cadenceDays",
+    "limitations"
+  ],
+  "forbiddenFields": [
+    "answer",
+    "answeredAt",
+    "subjectName",
+    "score",
+    "responseHistory",
+    "snapshot"
+  ],
+  "protectedFields": [
+    "packId",
+    "questionId",
+    "primaryMeasureId"
+  ],
+  "volatileFields": [],
+  "evidenceRequiredFields": [],
+  "unorderedArrayFields": [
+    "secondaryMeasureIds",
+    "tags"
+  ],
+  "minUsefulnessScore": 58,
+  "promptInstructions": [
+    "Generate definition-only content; never include a person’s answer, score, history, or diagnosis.",
+    "Explain why True and False contribute the stated points.",
+    "Do not claim psychometric validation, population norms, or clinical meaning without supplied evidence."
+  ],
+  "exampleRecord": {
+    "packId": "project-health",
+    "packVersion": "1.0.0",
+    "questionId": "purpose-outcome-clear",
+    "prompt": "The intended outcome of this project is stated clearly.",
+    "primaryMeasureId": "project-purpose-clarity",
+    "truePoints": 2,
+    "falsePoints": -2,
+    "contributionRationale": "A stated outcome provides direct evidence of project purpose clarity.",
+    "tags": [
+      "project",
+      "purpose"
+    ],
+    "temporalClass": "current-state",
+    "limitations": "This question measures stated clarity, not whether the outcome is strategically correct."
+  },
+  "fieldDescriptions": {
+    "packId": "Stable assessment-pack namespace.",
+    "questionId": "Stable question identity within the pack.",
+    "primaryMeasureId": "Scoped measure receiving the primary contribution.",
+    "contributionRationale": "Transparent explanation of the scoring contribution.",
+    "limitations": "What the question and score do not establish."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-true-false-assessment-question.v1.schema.json"
+}

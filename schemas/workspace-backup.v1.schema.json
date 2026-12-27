@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.local/schemas/workspace-backup.v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schemaVersion",
+    "exportedAt",
+    "meta",
+    "catalog",
+    "batches"
+  ],
+  "properties": {
+    "kind": {
+      "const": "nw.infusion-workspace-backup"
+    },
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "revision",
+        "createdAt",
+        "updatedAt",
+        "seeded"
+      ],
+      "properties": {
+        "key": {
+          "const": "workspace"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "seeded": {
+          "type": "boolean"
+        }
+      }
+    },
+    "catalog": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogRecord"
+      },
+      "maxItems": 50000
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/batch"
+      },
+      "maxItems": 25000
+    }
+  },
+  "$defs": {
+    "catalogRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "profileId",
+        "profileVersion",
+        "recordType",
+        "identityKey",
+        "displayName",
+        "data",
+        "evidence",
+        "fingerprint",
+        "verification",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profileVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recordType": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identityKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "object"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/$defs/evidence"
+          }
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "verification": {
+          "enum": [
+            "unverified",
+            "reviewed",
+            "source-backed",
+            "official"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "batchId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample": {
+          "type": "boolean"
+        }
+      }
+    },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "previewDigest",
+        "profileId",
+        "profileVersion",
+        "source",
+        "createdAt",
+        "appliedAt",
+        "workspaceRevisionBefore",
+        "workspaceRevisionAfter",
+        "operations",
+        "addedCount",
+        "enrichedCount",
+        "skippedCount"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previewDigest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profileVersion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "https://nobodyworld.local/schemas/infusion-pack.v1.schema.json#/properties/source"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "appliedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "workspaceRevisionBefore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "workspaceRevisionAfter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "recordId"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "add"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "recordId",
+                  "before",
+                  "after"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "update"
+                  },
+                  "recordId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "before": {
+                    "$ref": "#/$defs/catalogRecord"
+                  },
+                  "after": {
+                    "$ref": "#/$defs/catalogRecord"
+                  }
+                }
+              }
+            ]
+          },
+          "maxItems": 50000,
+          "minItems": 1
+        },
+        "addedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "enrichedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "skippedCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "undoneAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "workspaceRevisionAfterUndo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "dependentRequired": {
+        "undoneAt": [
+          "workspaceRevisionAfterUndo"
+        ],
+        "workspaceRevisionAfterUndo": [
+          "undoneAt"
+        ]
+      }
+    }
+  }
+}

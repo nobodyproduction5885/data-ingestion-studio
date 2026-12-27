@@ -1,0 +1,91 @@
+{
+  "id": "prompt-vault-prompt",
+  "version": "1.0",
+  "name": "Prompt Vault Prompt Pack",
+  "app": "app-prompt-vault",
+  "recordType": "prompt",
+  "description": "Reusable prompts with stable slugs, variables, tags, examples, and optional output schemas.",
+  "trustTier": "creative",
+  "identityFields": [
+    "namespace",
+    "slug"
+  ],
+  "aliasFields": [
+    "title"
+  ],
+  "displayField": "title",
+  "requiredFields": [
+    "namespace",
+    "slug",
+    "title",
+    "body"
+  ],
+  "allowedFields": [
+    "namespace",
+    "slug",
+    "title",
+    "body",
+    "category",
+    "tags",
+    "variables",
+    "outputSchema",
+    "examples",
+    "notes",
+    "semanticVersion"
+  ],
+  "forbiddenFields": [
+    "apiKey",
+    "secret",
+    "password",
+    "accessToken",
+    "sessionToken"
+  ],
+  "protectedFields": [
+    "namespace",
+    "slug"
+  ],
+  "volatileFields": [],
+  "evidenceRequiredFields": [],
+  "unorderedArrayFields": [
+    "tags"
+  ],
+  "minUsefulnessScore": 42,
+  "promptInstructions": [
+    "Use placeholders such as {{project_name}} instead of real personal data or credentials.",
+    "Keep each prompt independently reusable and explain expected output when relevant.",
+    "Use a stable lowercase slug within the supplied namespace."
+  ],
+  "exampleRecord": {
+    "namespace": "data-infusion",
+    "slug": "generate-species-reference-pack",
+    "title": "Generate a Species Reference Infusion Pack",
+    "body": "Create a source-aware species reference pack conforming to the supplied schema. Use null instead of guessing.",
+    "category": "Data Infusion",
+    "tags": [
+      "schema",
+      "reference-data"
+    ],
+    "variables": [
+      {
+        "name": "region",
+        "required": true,
+        "description": "Target geographic region"
+      }
+    ],
+    "semanticVersion": "1.0.0"
+  },
+  "fieldDescriptions": {
+    "namespace": "Logical owner or collection namespace.",
+    "slug": "Stable machine-readable identity within the namespace.",
+    "body": "Reusable prompt text with placeholders rather than sensitive values.",
+    "variables": "Structured input variables used by the prompt.",
+    "outputSchema": "Optional JSON Schema or schema identifier for generated output."
+  },
+  "recordSchemaId": "https://nobodyworld.local/schemas/record-prompt-vault-prompt.v1.schema.json",
+  "adapter": {
+    "targetApp": "app-prompt-vault",
+    "identityMapping": "adapter-owned",
+    "targetIdAssignment": "target-owned",
+    "contractVersion": "1.0"
+  }
+}

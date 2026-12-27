@@ -1,0 +1,394 @@
+[
+  {
+    "id": "duplicate-exact",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "new",
+        "exact_duplicate"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "duplicate-conflict",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "A different substantive synthetic prompt body with the same stable identity.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "new",
+        "conflict"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "identity-delimiter",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "alpha::beta",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "invalid"
+      ],
+      "codes": [
+        "identity_field_ambiguous_delimiter"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "security-credential",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Synthetic sk-abcdefghijklmnopqrstuvwxyz123456 string is forbidden.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "invalid"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "security-source",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generator": "sk-abcdefghijklmnopqrstuvwxyz123456"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "invalid"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "target-app-mismatch",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "wrong-app",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "unsupported"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "target-version-mismatch",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "2.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "unsupported"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  },
+  {
+    "id": "adapter-operation",
+    "input": {
+      "kind": "nw.infusion-pack",
+      "schemaVersion": "1.0",
+      "target": {
+        "app": "app-prompt-vault",
+        "profile": "prompt-vault-prompt",
+        "profileVersion": "1.0"
+      },
+      "source": {
+        "kind": "manual",
+        "generatedAt": "2026-09-01T00:00:00.000Z",
+        "verification": "official",
+        "sourceUrl": "https://example.invalid/source"
+      },
+      "records": [
+        {
+          "data": {
+            "namespace": "fixture",
+            "slug": "review",
+            "title": "Synthetic review prompt",
+            "body": "Review the supplied synthetic record and explain any missing evidence.",
+            "tags": [
+              "review"
+            ]
+          },
+          "evidence": [
+            {
+              "provider": "Synthetic fixture",
+              "url": "https://example.invalid/source",
+              "retrievedAt": "2026-09-01T00:00:00.000Z"
+            }
+          ],
+          "operation": "relate"
+        }
+      ]
+    },
+    "expected": {
+      "statuses": [
+        "unsupported"
+      ]
+    },
+    "profileId": "prompt-vault-prompt"
+  }
+]
