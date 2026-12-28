@@ -1,24 +1,34 @@
 # Data Ingestion Studio
 
-Turn pasted text and model responses into structured records.
+**Application** · Source under review
 
-## Source overview
+Preview structured records derived from pasted text and model responses.
 
-The workspace includes `src/`, `tests/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`examples/catalog-export.json`](examples/catalog-export.json).
 
-## Local data
+Compare the proposed fields against the input and review the target adapter before applying anything. See the [public baseline](docs/PRODUCT_BASELINE.md).
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Preview and review the mapping before applying it. Some operations require a target-specific adapter.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
